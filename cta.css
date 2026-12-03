@@ -1,0 +1,75 @@
+/* Closing-section options for AdLib v2 */
+.opts-head{padding:90px 32px 30px}
+.opts-head h1{font-size:44px;letter-spacing:-.045em}
+.opts-head .sub{margin-top:12px;max-width:560px}
+.opt-label{display:flex;gap:12px;align-items:baseline;font-size:14px;color:var(--mute);padding-top:70px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:0}
+.opt-label b{font-weight:600;color:var(--ink);font-size:15px}
+.ca{padding:110px 0}
+.ca h2{font-size:clamp(32px,3.8vw,52px)}
+.ca p{color:var(--ink2)}
+.btn--light{background:#fff;color:var(--ink)}
+.btn--light:hover{background:#ECEBE8}
+.btn--glass{background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.btn--glass:hover{background:rgba(255,255,255,.24)}
+/* line art that sits on dark or coloured grounds: flip to white lines, drop the white body */
+.on-dark{filter:invert(1);mix-blend-mode:screen}
+
+/* A */
+.ca-a{max-width:720px;text-align:center;position:relative}
+.ca-a .actions{position:relative;width:max-content;margin-left:auto;margin-right:auto}
+.ca-a p{margin:18px auto 0;max-width:520px}
+.ca-a__lean{position:absolute;width:50px;left:calc(100% - 4px);bottom:-6px}
+
+/* B */
+.ca--b{padding:0 16px}
+.ca-b{position:relative;max-width:1200px;margin:0 auto;background:#111;border-radius:24px;padding:96px 64px;overflow:hidden;display:grid;grid-template-columns:1fr 220px;align-items:end}
+.ca-b h2{color:#fff;max-width:640px}
+.ca-b p{color:#B9B6B1;max-width:520px;margin-top:16px}
+.ca-b__form{display:flex;gap:8px;margin-top:30px;max-width:440px;padding:5px;border-radius:12px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.ca-b__form input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:inherit;font-size:15px;padding:0 12px}
+.ca-b__form input::placeholder{color:#8E8B86}
+.ca-b__form .btn{height:40px}
+.ca-b__rated{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:16px}
+.ca-b__lean{width:150px;justify-self:end;margin-bottom:-96px;filter:invert(1);mix-blend-mode:screen}
+
+/* C */
+.ca-c{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.ca-c__copy p{margin-top:16px;max-width:460px}
+.ca-c__copy .actions{justify-content:flex-start}
+.ca-c__ui{position:relative;display:grid;place-items:center;padding:56px 24px;border-radius:20px;background:linear-gradient(135deg,#F3F1FF 0%,#EEEAF8 45%,#FBEDE4 100%);overflow:hidden}
+.ca-c__card{position:relative;opacity:1;translate:none;scale:1}
+.ca-c__note{width:120px;right:22px;bottom:14px;rotate:-6deg}
+
+/* D */
+.ca-d{position:relative;overflow:hidden;border-radius:24px;padding:88px 64px 96px;background:radial-gradient(120% 90% at 85% 100%,#7C82FF 0%,transparent 55%),linear-gradient(160deg,#5A61FF,#434AE6);color:#fff}
+.ca-d h2{color:#fff;max-width:620px}
+.ca-d p{color:rgba(255,255,255,.8);max-width:500px;margin-top:16px}
+.ca-d .actions{justify-content:flex-start}
+.ca-d__art{position:absolute;right:56px;bottom:22px;width:220px;filter:invert(1);mix-blend-mode:screen;opacity:.95}
+
+/* E */
+.ca-e h2{font-size:clamp(44px,6.4vw,92px);line-height:.98;letter-spacing:-.06em;max-width:1000px}
+.ca-e__row{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:end;margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
+.ca-e__stats{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.ca-e__stats dt{font-size:34px;letter-spacing:-.05em;line-height:1}
+.ca-e__stats dd{font-size:13.5px;color:var(--mute);margin-top:8px;max-width:180px}
+.ca-e__act{position:relative;display:flex;gap:10px}
+.ca-e__arrow{position:absolute;width:96px;left:-104px;top:-34px;rotate:8deg}
+
+@media (max-width:760px){
+  .opts-head{padding:60px 20px 10px}
+  .opts-head h1{font-size:32px}
+  .opt-label{padding-top:48px}
+  .ca{padding:72px 0}
+  .ca-a .actions{width:auto}
+  .ca-a__lean{display:none}
+  .ca-b{grid-template-columns:1fr;padding:56px 24px 0;border-radius:18px}
+  .ca-b__lean{width:110px;margin:20px 0 0 auto}
+  .ca-c{grid-template-columns:1fr;gap:32px}
+  .ca-d{padding:56px 24px 200px;border-radius:18px}
+  .ca-d__art{width:170px;right:20px;bottom:18px}
+  .ca-e__row{grid-template-columns:1fr;gap:28px}
+  .ca-e__stats{grid-template-columns:1fr;gap:18px}
+  .ca-e__arrow{display:none}
+  .ca-e__act .btn{flex:1}
+}

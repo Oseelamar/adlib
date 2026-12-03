@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AdLib · Illustration set</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#F6F5F3;--ink:#111;--mute:#6b6966;--line:#E6E3DE;--purple:#535BFE;--tint:#ECEDFF}
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg);color:var(--ink);font:400 16px/1.45 Inter,system-ui,sans-serif;letter-spacing:-.01em;padding:72px 48px 120px}
+  .wrap{max-width:1240px;margin:0 auto}
+  h1{font-weight:400;font-size:48px;line-height:1;letter-spacing:-.058em}
+  h2{font-weight:400;font-size:28px;line-height:1.1;letter-spacing:-.04em;margin:88px 0 8px}
+  .lede{color:var(--mute);max-width:620px;margin-top:16px;font-size:18px;letter-spacing:-.02em}
+  .sub{color:var(--mute);font-size:15px;margin-bottom:24px}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+  .grid.wide{grid-template-columns:repeat(auto-fill,minmax(420px,1fr))}
+  figure{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:24px 20px 16px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+  figure .art{flex:1;display:grid;place-items:center;min-height:220px;position:relative}
+  figure img{max-width:100%;max-height:300px;position:relative;z-index:1}
+  .grid.wide img{max-height:340px}
+  figcaption{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute);margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+  figcaption b{font-weight:500;color:var(--ink)}
+  /* one flat purple shape behind, per the style rules */
+  .blob::before{content:"";position:absolute;width:58%;aspect-ratio:1;left:50%;top:50%;translate:-50% -50%;background:var(--tint);border-radius:47% 53% 44% 56%/55% 45% 55% 45%;rotate:-8deg}
+  .blob.p::before{background:var(--purple);opacity:.9}
+  .dark{background:#111;border-color:#111}
+  .dark figcaption{border-color:#2a2a2a;color:#9a9893}.dark figcaption b{color:#fff}
+  .dark img{filter:invert(1)}
+  .full{grid-column:1/-1}
+  .notes{display:flex;flex-wrap:wrap;gap:40px 56px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:40px}
+  .notes img{max-height:96px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>AdLib illustration set</h1>
+  <p class="lede">The cast of ad formats as characters, drawn the Amplemarket way: a medium ink outline, rubbery limbs with odd proportions, and speckled pencil grain on the shadow side. All ink is transparent, so every piece sits on white, on the warm off-white, on a purple shape, or flipped to white on dark sections.</p>
+
+  <h2>The cast</h2>
+  <p class="sub">The TV is the reference character. Everything else follows its line, grain and stretchy proportions.</p>
+  <div class="grid">
+    <figure><div class="art blob p"><img src="assets/doodles/c-tv.webp" alt=""></div><figcaption><b>TV</b><span>Connected TV · reference</span></figcaption></figure>
+    <figure><div class="art blob"><img src="assets/doodles/c-radio.webp" alt=""></div><figcaption><b>Radio</b><span>Audio</span></figcaption></figure>
+    <figure><div class="art blob"><img src="assets/doodles/c-billboard.webp" alt=""></div><figcaption><b>Billboard</b><span>Digital out of home</span></figcaption></figure>
+    <figure><div class="art blob"><img src="assets/doodles/c-phone.webp" alt=""></div><figcaption><b>Phone</b><span>Mobile video</span></figcaption></figure>
+    <figure><div class="art blob"><img src="assets/doodles/c-laptop.webp" alt=""></div><figcaption><b>Laptop</b><span>YouTube and display</span></figcaption></figure>
+    <figure><div class="art blob"><img src="assets/doodles/c-pin.webp" alt=""></div><figcaption><b>Map pin</b><span>Geofencing</span></figcaption></figure>
+  </div>
+
+  <h2>Hero and product</h2>
+  <p class="sub">The parade runs under the hero. The leaning TV props up the edge of the product console, the way Amplemarket's figure leans on its panel.</p>
+  <div class="grid wide">
+    <figure class="full"><div class="art"><img src="assets/doodles/s-parade.webp" alt=""></div><figcaption><b>Parade</b><span>Hero, under the console</span></figcaption></figure>
+    <figure><div class="art"><img src="assets/doodles/s-lean.webp" alt=""></div><figcaption><b>Leaning TV</b><span>Sits against the console edge</span></figcaption></figure>
+    <figure><div class="art blob"><img src="assets/doodles/s-switchboard.webp" alt=""></div><figcaption><b>Switchboard</b><span>Powerful programmatic, 20+ DSPs</span></figcaption></figure>
+  </div>
+
+  <h2>Reclaim 40% and the four promises</h2>
+  <div class="grid wide">
+    <figure class="full"><div class="art"><img src="assets/doodles/s-reclaim.webp" alt=""></div><figcaption><b>Tossing the remotes</b><span>Reclaim 40% of your time</span></figcaption></figure>
+    <figure><div class="art blob"><img src="assets/doodles/f-launch.webp" alt=""></div><figcaption><b>01 Simplicity</b><span>One button launch</span></figcaption></figure>
+    <figure><div class="art"><img src="assets/doodles/f-auto.webp" alt=""></div><figcaption><b>02 Automation</b><span>Hammock, checklist ticks itself</span></figcaption></figure>
+    <figure><div class="art"><img src="assets/doodles/f-premium.webp" alt=""></div><figcaption><b>03 Premium inventory</b><span>Red carpet</span></figcaption></figure>
+    <figure><div class="art"><img src="assets/doodles/f-growth.webp" alt=""></div><figcaption><b>04 Growth partnership</b><span>High five at the top</span></figcaption></figure>
+  </div>
+
+  <h2>Built for teams like yours</h2>
+  <p class="sub">One pose per audience tab, in the spirit of Amplemarket's "Built to power revenue heroes like you".</p>
+  <div class="grid">
+    <figure><div class="art blob"><img src="assets/doodles/p-agency.webp" alt=""></div><figcaption><b>Agencies</b><span>Juggling every client</span></figcaption></figure>
+    <figure><div class="art blob"><img src="assets/doodles/p-growth.webp" alt=""></div><figcaption><b>Growth marketers</b><span>Riding the rocket</span></figcaption></figure>
+    <figure><div class="art blob"><img src="assets/doodles/p-performance.webp" alt=""></div><figcaption><b>Performance teams</b><span>Bullseye, on the clock</span></figcaption></figure>
+  </div>
+
+  <h2>Proof, call to action, footer</h2>
+  <div class="grid wide">
+    <figure><div class="art"><img src="assets/doodles/s-judges.webp" alt=""></div><figcaption><b>The judges</b><span>Reviews, 4.7 on G2 on the cards</span></figcaption></figure>
+    <figure class="dark"><div class="art"><img src="assets/doodles/s-onair.webp" alt=""></div><figcaption><b>On air</b><span>Final call to action, shown on dark</span></figcaption></figure>
+    <figure class="full"><div class="art"><img src="assets/doodles/s-crowd.webp" alt="" style="max-height:420px"></div><figcaption><b>The crowd</b><span>Hilos-style wall behind a floating card</span></figcaption></figure>
+    <figure class="full"><div class="art"><img src="assets/doodles/s-panorama.webp" alt=""></div><figcaption><b>Every screen panorama</b><span>Footer, under the big wordmark</span></figcaption></figure>
+  </div>
+
+  <h2>Margin notes</h2>
+  <p class="sub">Handwritten asides and arrows, like Amplemarket's "click me!" notes, to point at the product.</p>
+  <div class="notes">
+    <img src="assets/doodles/note-trafficking.webp" alt=""><img src="assets/doodles/note-launch.webp" alt=""><img src="assets/doodles/note-click.webp" alt="">
+    <img src="assets/doodles/note-dsps.webp" alt=""><img src="assets/doodles/note-live.webp" alt=""><img src="assets/doodles/note-screen.webp" alt="">
+    <img src="assets/doodles/arrow-loop.webp" alt=""><img src="assets/doodles/arrow-curve.webp" alt=""><img src="assets/doodles/arrow-zigzag.webp" alt="">
+    <img src="assets/doodles/scribble-circle.webp" alt=""><img src="assets/doodles/sparkles.webp" alt=""><img src="assets/doodles/heart.webp" alt="">
+  </div>
+</div>
+</body>
+</html>

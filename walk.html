@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AdLib · Walking parade test</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="v2.css?v=3">
+<style>
+  .spacer{height:110vh;display:grid;place-items:center;text-align:center;color:var(--mute)}
+  .spacer p{max-width:420px}
+  .walk{display:block;width:100%;height:clamp(200px,26vw,380px)}
+</style>
+</head>
+<body class="loaded">
+<div class="spacer"><p>Scroll down slowly. The parade walks as you scroll, stops when you stop, and walks backwards when you scroll up.</p></div>
+<section class="reach" style="padding-top:0">
+  <div class="wrap"><div class="split"><div><p class="eyebrow">Reach &amp; data</p><h2>Every screen. Every audience. One platform.</h2></div><p class="sub">Every major global media supply source across display, mobile, native, connected tv, audio, and digital out of home.</p></div></div>
+  <canvas class="walk" id="walk" aria-hidden="true"></canvas>
+</section>
+<div class="spacer"><p>End of test.</p></div>
+<script src="walk.js?v=1"></script>
+<script>
+(async () => {
+  const cv = document.getElementById('walk');
+  const w = await AdlibWalk.init(cv);
+  const fixed = new URLSearchParams(location.search).get('p');
+  const tick = () => {
+    if (fixed !== null) return w.set(+fixed);
+    const r = cv.getBoundingClientRect();
+    w.set((innerHeight - r.top) / (innerHeight + r.height));
+  };
+  let raf = 0;
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; tick(); }); }, { passive: true });
+  addEventListener('resize', () => { w.resize(); tick(); });
+  tick();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+/* v3: the Tabs and Reach 2 sections from platform.html, sitting inside the landing page */
+.pfx{padding:0;margin-top:110px;background:none}
+.pfx + .pfx{margin-top:24px}
+/* undo v2/v3 page styles that share a class name with the platform sections */
+.pfx .stage{margin:0;padding:0;max-width:none}
+.pfx .num{display:flex;margin:0;font-size:inherit;font-weight:inherit;color:inherit;letter-spacing:inherit}
+.pfx .ok{margin:0}
+.pfx .tag{display:inline-flex}
+.pfx h2,.pfx h3{color:inherit}
+.pfx .pf.is-frame .pf__head h2,.pfx .pf.is-frame .pf__head p{color:#fff}
+.pfx .pf.is-frame .pf__head p{color:rgba(255,255,255,.78)}
+@media (max-width:760px){.pfx{margin-top:72px}}
+
+/* ---------- Reach on phones: six separate cards, each with its own animated panel ---------- */
+@media (max-width:900px){
+  .pfx .pf.is-reach2 .mcp--reach{display:none!important}
+  .pfx .pf.is-reach2 .rgrid{display:grid;gap:16px;position:relative;z-index:2;padding:0 4px 8px}
+  .pfx .rgrid .rcell{display:flex;flex-direction:column;gap:16px;padding:20px 16px 16px;border-radius:22px;background:#fff;
+    box-shadow:0 0 0 1px rgba(28,20,90,.05),0 24px 50px -28px rgba(28,20,90,.45)}
+  .pfx .rgrid .cap{order:-1;display:grid;grid-template-columns:40px 1fr;column-gap:12px;row-gap:6px;align-items:center;margin:0}
+  .pfx .rgrid .cap .r2i{display:grid;place-items:center;grid-row:1;width:40px;height:40px;border-radius:11px;background:#fff;box-shadow:inset 0 0 0 1px #E3E2EA}
+  .pfx .rgrid .cap .r2i svg{width:26px;height:26px;fill:none;stroke:#535BFE;color:#535BFE;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .pfx .rgrid .cap h3{grid-column:2;font-size:17px;font-weight:500;letter-spacing:-.02em;color:#16151C;margin:0}
+  .pfx .rgrid .cap p{grid-column:1/-1;font-size:14px;line-height:1.55;color:#5D5A6B;margin:4px 0 0}
+  /* the animated panel sits in a soft brand-purple well */
+  .pfx .rgrid .stage{position:relative;height:auto;overflow:visible;-webkit-mask:none;mask:none;padding:14px;margin:0;border-radius:16px;
+    background:linear-gradient(150deg,#6A71FE 0%,#9A8CF8 60%,#E6BDF2 100%)}
+  .pfx .rgrid .rpanel{width:100%;height:auto;position:relative!important}
+  .pfx .rgrid .rnote{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;translate:none;
+    display:flex;justify-content:center;margin:12px auto 0;white-space:normal;text-align:center;font-size:12.5px;width:max-content;max-width:100%}
+  .pfx .rgrid .rg .globe{width:72px;height:72px}
+  .pfx .rgrid .rg .rg__num{font-size:20px;letter-spacing:-.02em}
+  .pfx .rgrid .rs__row,.pfx .rgrid .rt__pane span{font-size:12.5px;gap:7px;padding:0 8px}
+  .pfx .rgrid .seg2{grid-template-columns:repeat(4,1fr)}
+  .pfx .rgrid .seg2 span{font-size:10.5px;padding:6px 2px;white-space:normal;line-height:1.2}
+}
+
+/* ---------- Reach phone cards, revised: white frame with a see-through window, like desktop ---------- */
+@media (max-width:900px){
+  .pfx .pf.is-reach2{padding-left:10px;padding-right:10px}
+  .pfx .pf.is-reach2 .rgrid{padding:0;gap:14px}
+  .pfx .rgrid .rcell{display:flex;flex-direction:column;gap:0;padding:0;background:transparent;overflow:hidden;border-radius:20px;min-width:0;
+    box-shadow:0 24px 50px -28px rgba(28,20,90,.45)}
+  .pfx .rgrid .cap{background:#fff;padding:18px 16px 14px;min-width:0}
+  /* the window: transparent, so the section's moving gradient shows; white all round via a wide shadow */
+  .pfx .rgrid .stage{background:transparent;margin:0 6px 6px;padding:22px 10px;border-radius:14px;min-width:0;
+    box-shadow:0 0 0 40px #fff;display:flex;flex-direction:column;align-items:stretch}
+  .pfx .rgrid .rpanel{min-width:0;max-width:100%;box-sizing:border-box}
+  .pfx .rgrid .rnote{max-width:100%;box-sizing:border-box}
+}
+@media (max-width:420px){
+  .pfx .rgrid .rg .rg__top{flex-direction:column;align-items:flex-start;gap:10px}
+  .pfx .rgrid .rg .globe{width:56px;height:56px}
+  .pfx .rgrid .rg .rg__stats{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  .pfx .rgrid .rs__cb{flex:none;margin-left:auto}
+  .pfx .rgrid .rs__row{min-width:0;height:auto;min-height:40px;padding:6px 8px}
+  .pfx .rgrid .rs__grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .pfx .rgrid .rs__row img{flex:none}
+  .pfx .rgrid .rnote{display:block!important;text-align:center;line-height:1.4;padding:9px 14px}
+  .pfx .rgrid .rnote img{display:inline-block;vertical-align:-4px;margin-right:4px}
+}
+@media (max-width:420px){
+  .pfx .rgrid .rs{padding:4px 12px 14px}
+  .pfx .rgrid .rs__row{font-size:12px;gap:6px}
+  .pfx .rgrid .rs__row img{width:20px;height:20px}
+}
+@media (max-width:900px){.pfx .pf .rgrid .stage{-webkit-mask:none!important;mask:none!important}}
+@media (max-width:900px){.pfx .rgrid .cap{position:relative;z-index:1}.pfx .rgrid .stage{z-index:0}}
