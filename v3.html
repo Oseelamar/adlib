@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="v3.css?v=2">
 <link rel="stylesheet" href="platform-embed.css?v=2">
 <link rel="stylesheet" href="v3-embed.css?v=10">
-<link rel="stylesheet" href="hero.css?v=1">
+<link rel="stylesheet" href="hero.css?v=2">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -43,64 +43,44 @@
 <!-- HERO -->
 <section class="hero hx">
   <div class="hx__blast" data-blast aria-hidden="true"></div>
-  <div class="hx__top">
-    <div class="hx__hover"><div class="hx__tilt"><img class="hx__mega" src="assets/doodles/hero-megaphone.webp" alt="" width="786" height="918"><i class="hx__mouth"></i></div></div>
-    <div class="hx__copy">
-      <a class="chip rise" href="#success" style="--d:0"><span class="chip__tag">G2</span><span class="stars" aria-hidden="true">★★★★★</span>Rated 4.7 / 5 by media buyers</a>
-      <h1 class="rise" style="--d:1">Scale your programmatic media buying smarter, faster, and more profitably</h1>
-      <p class="lede rise" style="--d:2">Independent agencies and marketers in growth-mode use AdLib to scale programmatic performance without the complexity, cost, or overhead of traditional DSPs.</p>
-      <div class="actions rise" style="--d:3">
-        <a class="btn btn--ink" href="https://getadlib.com/sign-up/">Get Started Now</a>
-        <a class="btn btn--grey" href="https://getadlib.com/contact/">Contact Sales</a>
-      </div>
+  <div class="hx__copy">
+    <a class="chip rise" href="#success" style="--d:0"><span class="chip__tag">G2</span><span class="stars" aria-hidden="true">★★★★★</span>Rated 4.7 / 5 by media buyers</a>
+    <h1 class="rise" style="--d:1">Scale your programmatic media buying<br class="br-d"> smarter, faster, and more profitably</h1>
+    <p class="lede rise" style="--d:2">Independent agencies and marketers in growth-mode use AdLib to scale programmatic performance without the complexity, cost, or overhead of traditional DSPs.</p>
+    <div class="actions rise" style="--d:3">
+      <a class="btn btn--ink" href="https://getadlib.com/sign-up/">Get Started Now</a>
+      <a class="btn btn--grey" href="https://getadlib.com/contact/">Contact Sales</a>
     </div>
   </div>
 
   <div class="hx__scene">
+    <div class="hx__hover"><div class="hx__tilt"><img class="hx__mega" src="assets/doodles/hero-megaphone.webp" alt="" width="786" height="918"><i class="hx__mouth"></i></div></div>
+
     <div class="hw" id="hw" aria-label="The AdLib campaigns view">
-      <aside class="hw__side" aria-hidden="true">
-        <div class="hw__org"><span class="hw__av">B</span><b>Brightline Media<small>Agency workspace</small></b></div>
-        <span class="hw__nav"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>Overview</span>
-        <span class="hw__nav on"><svg viewBox="0 0 24 24"><path d="M4 10v4a1 1 0 0 0 1 1h2l7 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M17.5 9a4 4 0 0 1 0 6"/></svg>Campaigns<em id="hwCount">5</em></span>
-        <span class="hw__nav"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5.5 6.5-5.5s5.7 2.1 6.5 5.5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.6M18.5 14.8c1.6.8 2.6 2.6 3 5.2"/></svg>Audiences</span>
-        <span class="hw__nav"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="m3.5 16 5-5 4 4 3-3 5 5"/><circle cx="15.5" cy="9" r="1.5"/></svg>Creatives</span>
-        <span class="hw__nav"><svg viewBox="0 0 24 24"><path d="M12 3.5 20.5 8 12 12.5 3.5 8z"/><path d="m3.5 12 8.5 4.5 8.5-4.5M3.5 16l8.5 4.5 8.5-4.5"/></svg>Supply</span>
-        <span class="hw__nav"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Reports</span>
-      </aside>
-      <div class="hw__main">
-        <header class="hw__bar">
-          <span class="hw__crumb">Brightline /</span><b>Campaigns</b><span class="hw__live"><i></i><span id="hwLive">5 live</span></span>
-          <span class="hw__search">Search campaigns<kbd>⌘K</kbd></span>
-          <span class="hw__new"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New campaign</span>
-        </header>
-        <div class="hw__kpis">
-          <div class="kp"><small>Spend this month</small><b data-n="48210" data-f="$">$0</b><em>+12.4%</em>
-            <svg viewBox="0 0 200 34" preserveAspectRatio="none"><path class="fill" d="M0 30 C20 28 30 24 50 25 S80 18 100 19 S135 10 150 12 S185 5 200 3 V34 H0Z"/><path d="M0 30 C20 28 30 24 50 25 S80 18 100 19 S135 10 150 12 S185 5 200 3"/></svg></div>
-          <div class="kp"><small>Impressions</small><b data-n="6.21" data-f="M" id="hwImp">0M</b><em>+8.1%</em>
-            <svg viewBox="0 0 200 34" preserveAspectRatio="none"><path class="fill" d="M0 26 C18 27 30 20 48 22 S78 26 96 17 S130 15 148 9 S182 8 200 4 V34 H0Z"/><path d="M0 26 C18 27 30 20 48 22 S78 26 96 17 S130 15 148 9 S182 8 200 4"/></svg></div>
-          <div class="kp"><small>Return on ad spend</small><b data-n="4.3" data-f="x">0x</b><em>+0.6</em>
-            <svg viewBox="0 0 200 34" preserveAspectRatio="none"><path class="fill" d="M0 28 C22 29 34 22 52 23 S84 14 104 16 S136 12 154 13 S186 6 200 6 V34 H0Z"/><path d="M0 28 C22 29 34 22 52 23 S84 14 104 16 S136 12 154 13 S186 6 200 6"/></svg></div>
+      <header class="hw__bar">
+        <b>Campaigns</b><span class="hw__live"><i></i>6 live</span>
+        <span class="hw__new"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New campaign</span>
+      </header>
+      <div class="hw__body">
+        <div class="hw__list" id="hwRows">
+          <div class="hw__rw"><div><div class="hw__tr"><span class="hw__nm"><span class="ch" data-ch="tv"></span><span><b>Spring Streaming Push</b><small>Connected TV · Amazon DSP</small></span></span><span class="hw__st hw__st--live">Live</span></div></div></div>
+          <div class="hw__rw"><div><div class="hw__tr"><span class="hw__nm"><span class="ch" data-ch="audio"></span><span><b>Drive-time Audio</b><small>Audio · DV360</small></span></span><span class="hw__st hw__st--live">Live</span></div></div></div>
+          <div class="hw__rw"><div><div class="hw__tr"><span class="hw__nm"><span class="ch" data-ch="dooh"></span><span><b>Downtown Screens</b><small>Out of home · Vistar</small></span></span><span class="hw__st">Pacing</span></div></div></div>
+          <div class="hw__rw"><div><div class="hw__tr"><span class="hw__nm"><span class="ch" data-ch="pin"></span><span><b>Store Visit Geofence</b><small>Geofencing · Viant</small></span></span><span class="hw__st hw__st--live">Live</span></div></div></div>
+          <div class="hw__rw"><div><div class="hw__tr"><span class="hw__nm"><span class="ch" data-ch="video"></span><span><b>YouTube Pre-roll</b><small>Video · DV360</small></span></span><span class="hw__st hw__st--live">Live</span></div></div></div>
+          <div class="hw__rw"><div><div class="hw__tr"><span class="hw__nm"><span class="ch" data-ch="display"></span><span><b>Retargeting Display</b><small>Display · Yahoo</small></span></span><span class="hw__st">Optimizing</span></div></div></div>
         </div>
-        <div class="hw__tbl">
-          <div class="hw__th"><span>Campaign</span><span>DSP</span><span>Pacing</span><span>Status</span></div>
-          <div id="hwRows">
-            <div class="hw__rw"><div><div class="hw__tr" style="transition-delay:.55s"><span class="hw__nm"><span class="ch" data-ch="tv"></span><span><b>Spring Streaming Push</b><small>Connected TV</small></span></span><span class="hw__dsp"><img src="assets/marks/m01.png" alt="">Amazon DSP</span><span class="hw__pace"><i style="--p:82%"></i>82%</span><span class="hw__st hw__st--live">Live</span></div></div></div>
-            <div class="hw__rw"><div><div class="hw__tr" style="transition-delay:.62s"><span class="hw__nm"><span class="ch" data-ch="audio"></span><span><b>Drive-time Audio</b><small>Audio</small></span></span><span class="hw__dsp"><img src="assets/marks/m05.png" alt="">DV360</span><span class="hw__pace"><i style="--p:64%"></i>64%</span><span class="hw__st hw__st--live">Live</span></div></div></div>
-            <div class="hw__rw"><div><div class="hw__tr" style="transition-delay:.69s"><span class="hw__nm"><span class="ch" data-ch="dooh"></span><span><b>Downtown Screens</b><small>Digital out of home</small></span></span><span class="hw__dsp"><img src="assets/marks/m11.png" alt="">Vistar</span><span class="hw__pace"><i style="--p:47%"></i>47%</span><span class="hw__st">Pacing</span></div></div></div>
-            <div class="hw__rw"><div><div class="hw__tr" style="transition-delay:.76s"><span class="hw__nm"><span class="ch" data-ch="pin"></span><span><b>Store Visit Geofence</b><small>Geofencing</small></span></span><span class="hw__dsp"><img src="assets/marks/m10.png" alt="">Viant</span><span class="hw__pace"><i style="--p:91%"></i>91%</span><span class="hw__st hw__st--live">Live</span></div></div></div>
-            <div class="hw__rw"><div><div class="hw__tr" style="transition-delay:.83s"><span class="hw__nm"><span class="ch" data-ch="display"></span><span><b>Retargeting Display</b><small>Display</small></span></span><span class="hw__dsp"><img src="assets/marks/m12.png" alt="">Yahoo</span><span class="hw__pace"><i style="--p:58%"></i>58%</span><span class="hw__st">Optimizing</span></div></div></div>
-          </div>
+        <div class="hc" id="hc" aria-hidden="true">
+          <div class="hc__h"><span class="hc__ic"><svg viewBox="0 0 24 24"><path d="M4 10v4a1 1 0 0 0 1 1h2l7 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M17.5 9a4 4 0 0 1 0 6M19.8 6.5a7.5 7.5 0 0 1 0 11"/></svg></span><span><b>Broadcast a campaign</b><small>One budget, every channel</small></span></div>
+          <div class="hc__lbl">Channels</div>
+          <div class="hc__chips"><span>Connected TV</span><span>Audio</span><span>Out of home</span><span>Display</span><span>Video</span></div>
+          <div class="hc__sum"><span>Reaching</span><b id="hcDsp">0 DSPs</b></div>
+          <div class="hc__btn" id="hcBtn"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Launch campaign</span></div>
+          <div class="hc__imp"><small>Impressions this month</small><b id="hwImp" data-f="M" data-n="6.21">0M</b>
+            <svg viewBox="0 0 200 30" preserveAspectRatio="none"><path class="fill" d="M0 26 C18 27 30 20 48 22 S78 26 96 17 S130 15 148 9 S182 8 200 4 V30 H0Z"/><path d="M0 26 C18 27 30 20 48 22 S78 26 96 17 S130 15 148 9 S182 8 200 4"/></svg></div>
         </div>
       </div>
       <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="hwFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#535BFE" stop-opacity=".16"/><stop offset="1" stop-color="#535BFE" stop-opacity="0"/></linearGradient></defs></svg>
-    </div>
-
-    <div class="hc" id="hc" aria-hidden="true">
-      <div class="hc__h"><span class="hc__ic"><svg viewBox="0 0 24 24"><path d="M4 10v4a1 1 0 0 0 1 1h2l7 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M17.5 9a4 4 0 0 1 0 6M19.8 6.5a7.5 7.5 0 0 1 0 11"/></svg></span><span><b>Broadcast a campaign</b><small>One budget, every channel</small></span></div>
-      <div class="hc__lbl">Channels</div>
-      <div class="hc__chips"><span>Connected TV</span><span>Audio</span><span>Out of home</span><span>Display</span><span>Video</span></div>
-      <div class="hc__sum"><span>Reaching</span><b id="hcDsp">0 DSPs</b></div>
-      <div class="hc__btn" id="hcBtn"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Launch campaign</span></div>
     </div>
   </div>
 </section>
@@ -587,8 +567,8 @@
 <script src="walk.js?v=1"></script>
 <script src="v2.js?v=2"></script>
 <script src="v3.js?v=1"></script>
-<script src="hero-blast.js?v=1"></script>
-<script src="hero-ui.js?v=1"></script>
+<script src="hero-blast.js?v=2"></script>
+<script src="hero-ui.js?v=2"></script>
 <script src="adl-gradient.js?v=8"></script>
 <script src="platform-reach.js?v=4"></script>
 <script src="duo-views.js?v=4"></script>

@@ -8,7 +8,7 @@
 
   const FRAG = `
 precision highp float;
-uniform vec2 res; uniform vec2 org; uniform float t; uniform float band; uniform float ang; uniform float reach; uniform float spread; uniform float spreadUp;
+uniform vec2 res; uniform vec2 org; uniform float t; uniform float ang; uniform float reach; uniform float spread; uniform float spreadUp;
 const vec3 c0 = vec3(.243,.271,.902);   // #3E45E6 deep
 const vec3 c1 = vec3(.325,.357,.996);   // #535BFE brand
 const vec3 c2 = vec3(.553,.576,1.0);    // #8D93FF light
@@ -17,32 +17,32 @@ const vec3 c4 = vec3(.937,.937,1.0);    // #EFEFFF palest
 float hash(vec2 p){ return fract(sin(dot(p, vec2(41.31, 289.17))) * 15731.743); }
 vec3 ramp(float s){
   s = clamp(s, 0., 1.);
-  if (s < .18) return mix(c0, c1, s / .18);
-  if (s < .45) return mix(c1, c2, (s - .18) / .27);
-  if (s < .75) return mix(c2, c3, (s - .45) / .30);
-  return mix(c3, c4, (s - .75) / .25);
+  if (s < .22) return mix(c0, c1, s / .22);
+  if (s < .62) return mix(c1, c2, (s - .22) / .40);
+  if (s < .9) return mix(c2, c3, (s - .62) / .28);
+  return mix(c3, c4, (s - .9) / .1);
 }
 void main(){
   vec2 p = vec2(gl_FragCoord.x, res.y - gl_FragCoord.y) - org;      // top-left origin, like the page
   vec2 D = vec2(cos(ang), sin(ang)), P = vec2(-D.y, D.x);
   float a = dot(p, D), c = dot(p, P);
-  // the beam: widening cone, soft sides, eases in at the mouth and out far away
-  float w = 34. + max(a, 0.) * (c < 0. ? spreadUp : spread);
-  float side = 1. - smoothstep(.7, 1., abs(c) / w);
-  float start = smoothstep(-10., 26., a);
-  float far = 1. - smoothstep(reach * .62, reach, length(p));
+  // soft billows along the edges so the trail feels like air, not a cone
+  float wob = sin(a * .006 - t * .55) * .5 + sin(a * .011 + t * .4) * .3;
+  float w = 30. + max(a, 0.) * (c < 0. ? spreadUp : spread) * (1. + wob * .18);
+  float side = 1. - smoothstep(.05, 1., abs(c) / w);
+  side = side * side * (3. - 2. * side);
+  float start = smoothstep(-40., 40., a);
+  float far = 1. - smoothstep(reach * .8, reach * 1.05, a);
   float alpha = side * start * far;
-  if (alpha <= .002) { gl_FragColor = vec4(0.); return; }
-  // rings travelling outward: bend them a little so they breathe, never jitter
-  float r = length(p) + sin(c * .006 + t * .5) * 14. + sin(a * .004 - t * .33) * 10.;
-  float u = (r - t * 26.) / band, k = floor(u), f = u - k;
-  float rc = (k + .5) * band + t * 26.;
-  float s = rc / reach + sin(c * .004 + t * .2) * .05;
+  // colour: deep purple at the bell, easing to the palest tint, with slow drifting clouds
+  float s = a / reach;
+  s += sin(c * .008 + t * .3) * .05 + sin(a * .005 - t * .45) * .06;
   vec3 col = ramp(s);
-  vec3 nxt = ramp(s + band / reach);
-  float edge = smoothstep(0., 1.5 / band, min(f, 1. - f));
-  col = mix(mix(col, nxt, .5), col, edge);
-  col *= 1. - hash(gl_FragCoord.xy * .7 + floor(t * 8.)) * .04;
+  // heavy film grain, like the reference
+  float g = hash(gl_FragCoord.xy + floor(t * 12.));
+  col += (g - .5) * .09;
+  alpha *= .86 + .28 * g;
+  alpha = clamp(alpha, 0., 1.);
   gl_FragColor = vec4(col * alpha, alpha);
 }`;
 
@@ -83,7 +83,6 @@ void main(){
     gl.uniform2f(U('res'), cv.width, cv.height);
     gl.uniform2f(U('org'), ox, oy);
     gl.uniform1f(U('t'), time);
-    gl.uniform1f(U('band'), 46 * dpr);
     gl.uniform1f(U('ang'), angle);
     gl.uniform1f(U('reach'), reach);
     gl.uniform1f(U('spread'), spread);
