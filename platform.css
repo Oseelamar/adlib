@@ -1179,3 +1179,7 @@ a{color:inherit;text-decoration:none}
 /* active card uses the same light grey as the Global Scale stat tiles; no progress line */
 .pf.is-reach2 #mcpList2 li:not(.on):hover,.pf.is-reach2 #mcpList2 li.on{background:#F6F5FA;box-shadow:none}
 .pf.is-reach2 #mcpList2 .mcp__bar{display:none!important}
+
+/* Tabs intro paragraph: same clean rhythm as the feature text cards */
+.duo__lede{font-size:17px;line-height:1.6;letter-spacing:-.005em;color:#5D5A6B;margin-top:34px}
+@media (max-width:900px){.duo__lede{font-size:15.5px;line-height:1.6;margin-top:0}}

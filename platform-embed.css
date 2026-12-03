@@ -977,3 +977,5 @@
 .pfx .pf.is-reach2 #mcpList2 li:not(.on):hover .r2i,.pfx .pf.is-reach2 #mcpList2 li.on .r2i{background:#fff;box-shadow:inset 0 0 0 1px #E3E2EA,0 1px 2px rgba(17,17,17,.06)}
 .pfx .pf.is-reach2 #mcpList2 li:not(.on):hover,.pfx .pf.is-reach2 #mcpList2 li.on{background:#F6F5FA;box-shadow:none}
 .pfx .pf.is-reach2 #mcpList2 .mcp__bar{display:none!important}
+.pfx .duo__lede{font-size:17px;line-height:1.6;letter-spacing:-.005em;color:#5D5A6B;margin-top:34px}
+@media (max-width:900px){.pfx .duo__lede{font-size:15.5px;line-height:1.6;margin-top:0}}
