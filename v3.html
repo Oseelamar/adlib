@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="v3.css?v=2">
 <link rel="stylesheet" href="platform-embed.css?v=2">
 <link rel="stylesheet" href="v3-embed.css?v=10">
-<link rel="stylesheet" href="hero.css?v=3">
+<link rel="stylesheet" href="hero.css?v=4">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -103,6 +103,26 @@
     <span><img src="assets/marks-t/m24.png" alt="Moloco" style="height:28px" loading="lazy"></span>
   </div>
 </section>
+
+<!-- FILM: the AdLib showreel from getadlib.com -->
+<section class="film reveal">
+  <div class="film__frame">
+    <video id="filmVideo" playsinline preload="none" poster="assets/poster.webp">
+      <source src="https://getadlib.com/wp-content/uploads/2026/11/adlib-showreel-48s-matilda-1.mp4" type="video/mp4">
+    </video>
+    <button class="film__play" id="filmPlay" type="button" aria-label="Play the AdLib showreel with sound">
+      <span><svg width="22" height="26" viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0l14 8-14 8z" fill="currentColor"/></svg></span>
+    </button>
+  </div>
+</section>
+<script>
+  /* starts from a click, so browsers allow sound */
+  document.getElementById('filmPlay').addEventListener('click', () => {
+    const v = document.getElementById('filmVideo');
+    document.querySelector('.film').classList.add('playing');
+    v.controls = true; v.play().catch(() => {});
+  });
+</script>
 
 <!-- RECLAIM -->
 <section class="reclaim">
