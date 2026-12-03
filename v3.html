@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="v2.css?v=1">
 <link rel="stylesheet" href="v3.css?v=2">
 <link rel="stylesheet" href="platform-embed.css?v=1">
-<link rel="stylesheet" href="v3-embed.css?v=7">
+<link rel="stylesheet" href="v3-embed.css?v=9">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -641,6 +641,15 @@
     apply(); mq.addEventListener('change', apply);
   })();
   window.duoTabs(true);
+  /* phones: the active feature's name sits on one line under the icon row */
+  (() => {
+    const bar = document.querySelector('.pfx .duo__bar'), btns = [...document.querySelectorAll('.pfx .duo__tabs button')];
+    const now = document.createElement('p'); now.className = 'duo__now'; now.setAttribute('aria-live', 'polite');
+    bar.after(now);
+    const sync = () => { const b = btns.find(x => x.getAttribute('aria-selected') === 'true'); if (b) now.textContent = b.querySelector('.duo__lbl').textContent; };
+    btns.forEach(b => new MutationObserver(sync).observe(b, { attributes: true, attributeFilter: ['aria-selected'] }));
+    sync();
+  })();
   const pio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); pio.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
   document.querySelectorAll('.pfx .reveal').forEach(el => pio.observe(el));
 </script>
