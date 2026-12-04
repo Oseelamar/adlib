@@ -9,7 +9,7 @@
 
   const FRAG = `
 precision highp float;
-uniform vec2 res; uniform vec2 org; uniform float t; uniform float upF; uniform float dnF; uniform float dpr;
+uniform vec2 res; uniform vec2 org; uniform float t; uniform float upF; uniform float dnF; uniform float dpr; uniform float h0;
 uniform vec3 patchCol;
 const vec3 c0 = vec3(.420,.447,1.0);    // #6B72FF  light brand purple at the bell
 const vec3 c1 = vec3(.592,.612,1.0);    // #979CFF
@@ -23,10 +23,11 @@ vec3 ramp(float s){
   return mix(c2, c3, (s - .75) / .25);
 }
 // the curved triangle: point at the bell, wide end at the right edge of the screen
-// one smooth arc per edge: opens steadily from the bell, eases as it reaches the screen edge; mirror-equal top and bottom
-float span(float u){ u = clamp(u, 0., 1.); return 1. - pow(1. - u, 1.45); }
-float topAt(float u){ return -(12. * dpr + upF * span(u)); }
-float botAt(float u){ return  (12. * dpr + dnF * span(u)); }
+// the flare, after the sketch: both edges start at the rim of the bell.
+// top edge: nearly level at first, then sweeps upward faster and faster towards the screen edge.
+// bottom edge: dips a little below the bell, levels out, then lifts gently at the far end.
+float topAt(float u){ u = clamp(u, 0., 1.); return -(h0 + upF * pow(u, 2.4)); }
+float botAt(float u){ u = clamp(u, 0., 1.); return h0 + dnF * (2. * u - 1.6 * u * u); }
 float blob(vec2 q, float L, float k, float speed, float lane, float size){
   float u = mod(k + t * speed, 1.15) - .05;
   float top = topAt(u), bot = botAt(u), h = (bot - top) * .5;
@@ -73,7 +74,7 @@ void main(){
   const PATCH = { pink: [0xF6, 0xCB, 0xEC], yellow: [0xFF, 0xEF, 0xBE] };
   const PC = (PATCH[host.dataset.blast] || PATCH.pink).map(v => v / 255);
   const dpr = Math.min(devicePixelRatio || 1, 2);
-  let upFrac = .26, dnFrac = .30, time = 0, raf = 0, last = 0, visible = true, ox = 0, oy = 0, reach = 1000, angle = .66, spread = .62, spreadUp = .5;
+  let upFrac = .35, dnFrac = .21, time = 0, raf = 0, last = 0, visible = true, ox = 0, oy = 0, reach = 1000, angle = .66, spread = .62, spreadUp = .5;
 
   /* the mouth of the bell: a marker placed on the drawing, so it follows the tilt and the hover */
   const place = () => {
@@ -100,6 +101,7 @@ void main(){
     const W = cv.width - ox;
     gl.uniform1f(U('upF'), W * upFrac);
     gl.uniform1f(U('dnF'), W * dnFrac);
+    gl.uniform1f(U('h0'), mega.getBoundingClientRect().width * .11 * dpr);
     gl.uniform3f(U('patchCol'), PC[0], PC[1], PC[2]);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
   };
