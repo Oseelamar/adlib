@@ -141,5 +141,5 @@
 @media (max-width:760px){.film{margin-top:56px;padding:0 16px}.film__frame{border-radius:16px}}
 
 /* variant pages (hero-pink / hero-yellow): a tighter, defined trail */
-.hx__blast[data-blast=pink],.hx__blast[data-blast=yellow]{--tri-up:.35;--tri-down:.21;-webkit-mask:none;mask:none}
-@media (max-width:900px){.hx__blast[data-blast=pink],.hx__blast[data-blast=yellow]{--tri-up:.40;--tri-down:.24;-webkit-mask:none;mask:none}}
+.hx__blast[data-blast=pink],.hx__blast[data-blast=yellow]{--tri-up:.35;--tri-down:.31;-webkit-mask:none;mask:none}
+@media (max-width:900px){.hx__blast[data-blast=pink],.hx__blast[data-blast=yellow]{--tri-up:.40;--tri-down:.36;-webkit-mask:none;mask:none}}

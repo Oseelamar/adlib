@@ -46,10 +46,12 @@ void main(){
   if (alpha <= .002) { gl_FragColor = vec4(0.); return; }
   vec3 col = ramp(u);
   float m = 0.;
-  m = max(m, blob(q, L, .05, .018, -.25, .38));
-  m = max(m, blob(q, L, .35, .014,  .25, .42));
-  m = max(m, blob(q, L, .62, .020,  0.0, .36));
-  m = max(m, blob(q, L, .88, .016, -.20, .40));
+  m = max(m, blob(q, L, .00, .070, -.25, .36));
+  m = max(m, blob(q, L, .19, .055,  .28, .40));
+  m = max(m, blob(q, L, .38, .080,  .00, .32));
+  m = max(m, blob(q, L, .57, .060, -.30, .38));
+  m = max(m, blob(q, L, .76, .075,  .22, .34));
+  m = max(m, blob(q, L, .95, .065, -.05, .40));
   col = mix(col, patchCol, m);
   float g = hash(gl_FragCoord.xy + floor(t * 12.));
   col += (g - .5) * .05;
