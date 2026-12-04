@@ -28,11 +28,16 @@ vec3 ramp(float s){
 // bottom edge: dips a little below the bell, levels out, then lifts gently at the far end.
 float topAt(float u){ u = clamp(u, 0., 1.); return -(h0 + upF * pow(u, 2.4)); }
 float botAt(float u){ u = clamp(u, 0., 1.); return h0 + dnF * (2. * u - 1.6 * u * u); }
-float blob(vec2 q, float L, float k, float speed, float lane, float size){
-  float u = mod(k + t * speed, 1.15) - .05;
-  float top = topAt(u), bot = botAt(u), h = (bot - top) * .5;
-  vec2 c = vec2(u * L, (top + bot) * .5 + lane * h * .55);
-  return (1. - smoothstep(.2, 1., length(q - c) / max(60. * dpr, h * size))) * smoothstep(0., .12, u);
+// the colour field behind the waves: light purple, with two slow pools of the accent colour
+vec3 scene(vec2 q, float L){
+  float u = q.x / L;
+  vec3 col = ramp(u);
+  vec2 n = q / L;
+  vec2 p1 = vec2(.42 + .16 * sin(t * .23), .02 + .10 * cos(t * .19));
+  vec2 p2 = vec2(.80 + .12 * cos(t * .17), -.10 + .12 * sin(t * .21 + 1.3));
+  float f1 = 1. - smoothstep(.0, .36, distance(n, p1));
+  float f2 = 1. - smoothstep(.0, .42, distance(n, p2));
+  return mix(col, patchCol, clamp(max(f1, f2), 0., 1.));
 }
 void main(){
   vec2 q = vec2(gl_FragCoord.x, res.y - gl_FragCoord.y) - org;
@@ -44,15 +49,20 @@ void main(){
   float inTip = smoothstep(-8. * dpr, 8. * dpr, q.x);
   float alpha = inTop * inBot * inTip;
   if (alpha <= .002) { gl_FragColor = vec4(0.); return; }
-  vec3 col = ramp(u);
-  float m = 0.;
-  m = max(m, blob(q, L, .00, .070, -.25, .36));
-  m = max(m, blob(q, L, .19, .055,  .28, .40));
-  m = max(m, blob(q, L, .38, .080,  .00, .32));
-  m = max(m, blob(q, L, .57, .060, -.30, .38));
-  m = max(m, blob(q, L, .76, .075,  .22, .34));
-  m = max(m, blob(q, L, .95, .065, -.05, .40));
-  col = mix(col, patchCol, m);
+  // waves spreading out of the bell: curved bands of flat colour, each one sampled at its own centre
+  float bw = 58. * dpr;
+  vec2 dir = normalize(q + vec2(.001, 0.));
+  float r = length(q) + sin(q.y * .006 / dpr + t * .6) * 18. * dpr;
+  float k = floor((r - t * 34. * dpr) / bw);
+  float fr = (r - t * 34. * dpr) / bw - k;
+  vec3 a1 = scene(dir * ((k + .5) * bw + t * 34. * dpr), L);
+  float sd = step(.5, fr);
+  vec3 a2 = scene(dir * ((k + sd * 2. - 1. + .5) * bw + t * 34. * dpr), L);
+  float edge = smoothstep(0., 1.5 / bw * dpr, abs(fr - sd));
+  vec3 col = mix(mix(a2, a1, .5), a1, edge);
+  // each ribbon a clear step lighter or deeper than its neighbour, like the reference
+  col = mix(col, vec3(1.), (.5 + .5 * sin(k * 2.1)) * .16);
+  col *= 1. - (.5 + .5 * cos(k * 1.3)) * .05;
   float g = hash(gl_FragCoord.xy + floor(t * 12.));
   col += (g - .5) * .05;
   gl_FragColor = vec4(col * alpha, alpha);
@@ -73,8 +83,9 @@ void main(){
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const U = n => gl.getUniformLocation(pr, n);
-  const PATCH = { pink: [0xF6, 0xCB, 0xEC], yellow: [0xFF, 0xEF, 0xBE] };
-  const PC = (PATCH[host.dataset.blast] || PATCH.pink).map(v => v / 255);
+  const PATCH = { pink: [0xF2, 0xC2, 0xEE], yellow: [0xFF, 0xE8, 0xA4], peach: [0xF6, 0xB8, 0x98] };
+  let PC = (PATCH[host.dataset.blast] || PATCH.pink).map(v => v / 255);
+  host.blastPalette = name => { PC = (PATCH[name] || PATCH.pink).map(v => v / 255); host.dataset.blast = name; };
   const dpr = Math.min(devicePixelRatio || 1, 2);
   let upFrac = .35, dnFrac = .21, time = 0, raf = 0, last = 0, visible = true, ox = 0, oy = 0, reach = 1000, angle = .66, spread = .62, spreadUp = .5;
 

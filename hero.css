@@ -141,5 +141,12 @@
 @media (max-width:760px){.film{margin-top:56px;padding:0 16px}.film__frame{border-radius:16px}}
 
 /* variant pages (hero-pink / hero-yellow): a tighter, defined trail */
-.hx__blast[data-blast=pink],.hx__blast[data-blast=yellow]{--tri-up:.35;--tri-down:.31;-webkit-mask:none;mask:none}
-@media (max-width:900px){.hx__blast[data-blast=pink],.hx__blast[data-blast=yellow]{--tri-up:.40;--tri-down:.36;-webkit-mask:none;mask:none}}
+.hx__blast[data-blast=pink],.hx__blast[data-blast=yellow],.hx__blast[data-blast=peach]{--tri-up:.35;--tri-down:.31;-webkit-mask:none;mask:none}
+@media (max-width:900px){.hx__blast[data-blast=pink],.hx__blast[data-blast=yellow],.hx__blast[data-blast=peach]{--tri-up:.40;--tri-down:.36;-webkit-mask:none;mask:none}}
+
+/* hero lab: switch the trail's accent colour */
+.hxsw{position:fixed;z-index:60;left:50%;bottom:20px;translate:-50% 0;display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.9);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(17,17,17,.06),0 12px 30px -10px rgba(28,20,90,.35)}
+.hxsw button{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px 0 10px;border-radius:999px;font:500 14px Inter,sans-serif;color:#55525E;background:none;border:0;cursor:pointer;transition:background .25s,color .25s}
+.hxsw button i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(17,17,17,.08)}
+.hxsw button[aria-pressed=true]{background:#111;color:#fff}
