@@ -43,7 +43,7 @@ void main(){
   vec2 q = vec2(gl_FragCoord.x, res.y - gl_FragCoord.y) - org;
   float L = max(1., res.x - org.x);
   float u = q.x / L;
-  float f = 6. * dpr;                                   // one short, even feather on every edge
+  float f = 26. * dpr;                                   // one short, even feather on every edge
   float inTop = smoothstep(0., f, q.y - topAt(u));
   float inBot = smoothstep(0., f, botAt(u) - q.y);
   float inTip = smoothstep(-8. * dpr, 8. * dpr, q.x);
@@ -64,11 +64,12 @@ void main(){
   vec3 a1 = scene(dir * ((k + .5) * bw + flow) * L, L);
   float sd = step(.5, fr);
   vec3 a2 = scene(dir * ((k + sd * 2. - 1. + .5) * bw + flow) * L, L);
-  float edge = smoothstep(0., 1.5 * dpr / (bw * L), abs(fr - sd));
+  float edge = smoothstep(0., 10. * dpr / (bw * L), abs(fr - sd));
   vec3 col = mix(mix(a2, a1, .5), a1, edge);
   // each ribbon a clear step lighter or deeper than its neighbour, like the reference
-  col = mix(col, vec3(1.), (.5 + .5 * sin(k * 2.1)) * .22);
-  col *= 1. - (.5 + .5 * cos(k * 1.3)) * .05;
+  float kb = mix(k + (sd * 2. - 1.), k, edge * .5 + .5);
+  col = mix(col, vec3(1.), (.5 + .5 * sin(kb * 2.1)) * .22);
+  col *= 1. - (.5 + .5 * cos(kb * 1.3)) * .05;
   float g = hash(gl_FragCoord.xy + floor(t * 12.));
   col += (g - .5) * .05;
   gl_FragColor = vec4(col * alpha, alpha);
