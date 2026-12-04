@@ -49,19 +49,25 @@ void main(){
   float inTip = smoothstep(-8. * dpr, 8. * dpr, q.x);
   float alpha = inTop * inBot * inTip;
   if (alpha <= .002) { gl_FragColor = vec4(0.); return; }
-  // waves spreading out of the bell: curved bands of flat colour, each one sampled at its own centre
-  float bw = 58. * dpr;
+  // waves spreading out of the bell, bent like the Reach gradient and unevenly spaced
+  vec2 qn = q / L;
+  vec2 wq = qn + vec2(sin(qn.y * 6.0 + t * .42) * .045 + sin(qn.x * 3.1 - t * .27) * .03,
+                      cos(qn.x * 5.0 + t * .35) * .05 + sin(qn.y * 2.7 + t * .21) * .03);
+  float rn = length(wq);
+  // uneven spacing: fat and thin ribbons that slowly trade places
+  float sp = rn + .032 * sin(rn * 9.0 - t * .5) + .018 * sin(rn * 23.0 + t * .33);
+  float bw = 58. * dpr / L;
+  float flow = t * .028;
+  float k = floor((sp - flow) / bw);
+  float fr = (sp - flow) / bw - k;
   vec2 dir = normalize(q + vec2(.001, 0.));
-  float r = length(q) + sin(q.y * .006 / dpr + t * .6) * 18. * dpr;
-  float k = floor((r - t * 34. * dpr) / bw);
-  float fr = (r - t * 34. * dpr) / bw - k;
-  vec3 a1 = scene(dir * ((k + .5) * bw + t * 34. * dpr), L);
+  vec3 a1 = scene(dir * ((k + .5) * bw + flow) * L, L);
   float sd = step(.5, fr);
-  vec3 a2 = scene(dir * ((k + sd * 2. - 1. + .5) * bw + t * 34. * dpr), L);
-  float edge = smoothstep(0., 1.5 / bw * dpr, abs(fr - sd));
+  vec3 a2 = scene(dir * ((k + sd * 2. - 1. + .5) * bw + flow) * L, L);
+  float edge = smoothstep(0., 1.5 * dpr / (bw * L), abs(fr - sd));
   vec3 col = mix(mix(a2, a1, .5), a1, edge);
   // each ribbon a clear step lighter or deeper than its neighbour, like the reference
-  col = mix(col, vec3(1.), (.5 + .5 * sin(k * 2.1)) * .16);
+  col = mix(col, vec3(1.), (.5 + .5 * sin(k * 2.1)) * .22);
   col *= 1. - (.5 + .5 * cos(k * 1.3)) * .05;
   float g = hash(gl_FragCoord.xy + floor(t * 12.));
   col += (g - .5) * .05;
