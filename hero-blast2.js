@@ -9,7 +9,7 @@
 
   const FRAG = `
 precision highp float;
-uniform vec2 res; uniform vec2 org; uniform float t; uniform float ang; uniform float reach; uniform float spread; uniform float spreadUp;
+uniform vec2 res; uniform vec2 org; uniform float t; uniform float upF; uniform float dnF; uniform float dpr;
 uniform vec3 patchCol;
 const vec3 c0 = vec3(.420,.447,1.0);    // #6B72FF  light brand purple at the bell
 const vec3 c1 = vec3(.592,.612,1.0);    // #979CFF
@@ -22,36 +22,32 @@ vec3 ramp(float s){
   if (s < .75) return mix(c1, c2, (s - .35) / .40);
   return mix(c2, c3, (s - .75) / .25);
 }
-float wOf(float a, float side){ return 30. + max(a, 0.) * (side < 0. ? spreadUp : spread); }
-// one soft round patch drifting down the trail, looping
-float blob(float a, float c, float k, float speed, float lane, float size){
-  float pa = mod(k * reach + t * speed, reach * 1.1) - reach * .05;
-  float pc = wOf(pa, lane) * lane * (.55 + .12 * sin(t * .5 + k * 6.));
-  float r = max(80., wOf(pa, lane) * size * 1.25);
-  float d = length(vec2(a - pa, c - pc)) / r;
-  return 1. - smoothstep(.15, 1., d);
+// the curved triangle: point at the bell, wide end at the right edge of the screen
+float span(float u){ return pow(clamp(u, 0., 1.), .78); }
+float topAt(float u){ return -(10. * dpr + upF * span(u)); }
+float botAt(float u){ return  (10. * dpr + dnF * span(u)); }
+float blob(vec2 q, float L, float k, float speed, float lane, float size){
+  float u = mod(k + t * speed, 1.15) - .05;
+  float top = topAt(u), bot = botAt(u), h = (bot - top) * .5;
+  vec2 c = vec2(u * L, (top + bot) * .5 + lane * h * .55);
+  return 1. - smoothstep(.2, 1., length(q - c) / max(70. * dpr, h * size));
 }
 void main(){
-  vec2 p = vec2(gl_FragCoord.x, res.y - gl_FragCoord.y) - org;
-  vec2 D = vec2(cos(ang), sin(ang)), P = vec2(-D.y, D.x);
-  float a = dot(p, D), c = dot(p, P);
-  // a defined curved shape: gently curving edges, a short feather, no haze
-  float bow = sin(a * .0042 + 1.2) * .06 + sin(a * .009 - t * .35) * .025;
-  float w = wOf(a, c) * (1. + bow);
-  float e = abs(c) / w;
-  float side = 1. - smoothstep(.9, 1., e);
-  float start = smoothstep(-24., 12., a);
-  float far = 1. - smoothstep(reach * .82, reach * 1.02, a);
-  float alpha = side * start * far;
+  vec2 q = vec2(gl_FragCoord.x, res.y - gl_FragCoord.y) - org;
+  float L = max(1., res.x - org.x);
+  float u = q.x / L;
+  float f = 16. * dpr;                                   // one short, even feather on every edge
+  float inTop = smoothstep(0., f, q.y - topAt(u));
+  float inBot = smoothstep(0., f, botAt(u) - q.y);
+  float inTip = smoothstep(-8. * dpr, 8. * dpr, q.x);
+  float alpha = inTop * inBot * inTip;
   if (alpha <= .002) { gl_FragColor = vec4(0.); return; }
-  float s = a / reach + sin(c * .006 + t * .25) * .03;
-  vec3 col = ramp(s);
-  // light, blurred patches that move along the trail
+  vec3 col = ramp(u);
   float m = 0.;
-  m = max(m, blob(a, c, .10, 34., -.45, .42));
-  m = max(m, blob(a, c, .38, 28., .40, .50));
-  m = max(m, blob(a, c, .62, 40., -.10, .36));
-  m = max(m, blob(a, c, .86, 31., .30, .46));
+  m = max(m, blob(q, L, .05, .018, -.35, .55));
+  m = max(m, blob(q, L, .35, .014,  .40, .62));
+  m = max(m, blob(q, L, .62, .020, -.05, .48));
+  m = max(m, blob(q, L, .88, .016,  .30, .58));
   col = mix(col, patchCol, m);
   float g = hash(gl_FragCoord.xy + floor(t * 12.));
   col += (g - .5) * .05;
@@ -76,7 +72,7 @@ void main(){
   const PATCH = { pink: [0xF6, 0xCB, 0xEC], yellow: [0xFF, 0xEF, 0xBE] };
   const PC = (PATCH[host.dataset.blast] || PATCH.pink).map(v => v / 255);
   const dpr = Math.min(devicePixelRatio || 1, 2);
-  let time = 0, raf = 0, last = 0, visible = true, ox = 0, oy = 0, reach = 1000, angle = .66, spread = .62, spreadUp = .5;
+  let upFrac = .26, dnFrac = .30, time = 0, raf = 0, last = 0, visible = true, ox = 0, oy = 0, reach = 1000, angle = .66, spread = .62, spreadUp = .5;
 
   /* the mouth of the bell: a marker placed on the drawing, so it follows the tilt and the hover */
   const place = () => {
@@ -90,8 +86,8 @@ void main(){
     angle = parseFloat(cs.getPropertyValue('--blast-ang')) || angle;
     spread = parseFloat(cs.getPropertyValue('--blast-spread')) || spread;
     spreadUp = parseFloat(cs.getPropertyValue('--blast-up')) || spreadUp;
-    spread = parseFloat(cs.getPropertyValue('--blast2-spread')) || spread;
-    spreadUp = parseFloat(cs.getPropertyValue('--blast2-up')) || spreadUp;
+    upFrac = parseFloat(cs.getPropertyValue('--tri-up')) || upFrac;
+    dnFrac = parseFloat(cs.getPropertyValue('--tri-down')) || dnFrac;
     reach = Math.hypot(w - ox, h - oy) * 1.02;
   };
   const draw = () => {
@@ -99,10 +95,10 @@ void main(){
     gl.uniform2f(U('res'), cv.width, cv.height);
     gl.uniform2f(U('org'), ox, oy);
     gl.uniform1f(U('t'), time);
-    gl.uniform1f(U('ang'), angle);
-    gl.uniform1f(U('reach'), reach);
-    gl.uniform1f(U('spread'), spread);
-    gl.uniform1f(U('spreadUp'), spreadUp);
+    gl.uniform1f(U('dpr'), dpr);
+    const W = cv.width - ox;
+    gl.uniform1f(U('upF'), W * upFrac);
+    gl.uniform1f(U('dnF'), W * dnFrac);
     gl.uniform3f(U('patchCol'), PC[0], PC[1], PC[2]);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
   };
