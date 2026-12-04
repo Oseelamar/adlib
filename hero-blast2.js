@@ -23,20 +23,21 @@ vec3 ramp(float s){
   return mix(c2, c3, (s - .75) / .25);
 }
 // the curved triangle: point at the bell, wide end at the right edge of the screen
-float span(float u){ return pow(clamp(u, 0., 1.), .78); }
-float topAt(float u){ return -(10. * dpr + upF * span(u)); }
-float botAt(float u){ return  (10. * dpr + dnF * span(u)); }
+// one smooth arc per edge: opens steadily from the bell, eases as it reaches the screen edge; mirror-equal top and bottom
+float span(float u){ u = clamp(u, 0., 1.); return 1. - pow(1. - u, 1.45); }
+float topAt(float u){ return -(12. * dpr + upF * span(u)); }
+float botAt(float u){ return  (12. * dpr + dnF * span(u)); }
 float blob(vec2 q, float L, float k, float speed, float lane, float size){
   float u = mod(k + t * speed, 1.15) - .05;
   float top = topAt(u), bot = botAt(u), h = (bot - top) * .5;
   vec2 c = vec2(u * L, (top + bot) * .5 + lane * h * .55);
-  return 1. - smoothstep(.2, 1., length(q - c) / max(70. * dpr, h * size));
+  return (1. - smoothstep(.2, 1., length(q - c) / max(60. * dpr, h * size))) * smoothstep(0., .12, u);
 }
 void main(){
   vec2 q = vec2(gl_FragCoord.x, res.y - gl_FragCoord.y) - org;
   float L = max(1., res.x - org.x);
   float u = q.x / L;
-  float f = 16. * dpr;                                   // one short, even feather on every edge
+  float f = 6. * dpr;                                   // one short, even feather on every edge
   float inTop = smoothstep(0., f, q.y - topAt(u));
   float inBot = smoothstep(0., f, botAt(u) - q.y);
   float inTip = smoothstep(-8. * dpr, 8. * dpr, q.x);
@@ -44,10 +45,10 @@ void main(){
   if (alpha <= .002) { gl_FragColor = vec4(0.); return; }
   vec3 col = ramp(u);
   float m = 0.;
-  m = max(m, blob(q, L, .05, .018, -.35, .55));
-  m = max(m, blob(q, L, .35, .014,  .40, .62));
-  m = max(m, blob(q, L, .62, .020, -.05, .48));
-  m = max(m, blob(q, L, .88, .016,  .30, .58));
+  m = max(m, blob(q, L, .05, .018, -.25, .38));
+  m = max(m, blob(q, L, .35, .014,  .25, .42));
+  m = max(m, blob(q, L, .62, .020,  0.0, .36));
+  m = max(m, blob(q, L, .88, .016, -.20, .40));
   col = mix(col, patchCol, m);
   float g = hash(gl_FragCoord.xy + floor(t * 12.));
   col += (g - .5) * .05;
