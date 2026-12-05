@@ -1,0 +1,25 @@
+/* Partners: each logo in its own white frame, two rows drifting across the screen in opposite directions */
+.lgm{max-width:none;margin-left:0;margin-right:0;padding:0}
+.lgm .eyebrow{margin-bottom:26px}
+.lgm__row{overflow:hidden;padding:6px 0 14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.lgm__row + .lgm__row{margin-top:2px}
+.lgm__track{display:flex;width:max-content;animation:lgm 64s linear infinite}
+.lgm__row--rev .lgm__track{animation-direction:reverse;animation-duration:72s}
+.lgm__dup{display:flex}
+.lgm__t{flex:none;display:grid;place-items:center;width:212px;height:104px;margin-right:16px;padding:0 30px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px rgba(17,17,17,.05),0 1px 2px rgba(17,17,17,.04),0 14px 30px -18px rgba(25,23,79,.22);transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease}
+.lgm__t img{display:block;width:auto;max-width:100%;object-fit:contain}
+.lgm__t:hover{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(83,91,254,.18),0 1px 2px rgba(17,17,17,.04),0 20px 36px -18px rgba(83,91,254,.35)}
+.lgm__row:hover .lgm__track{animation-play-state:paused}
+@keyframes lgm{to{transform:translateX(-50%)}}
+
+@media (max-width:760px){
+  .lgm .eyebrow{margin-bottom:18px}
+  .lgm__t{width:156px;height:80px;margin-right:12px;padding:0 22px;border-radius:16px}
+  .lgm__t img{transform:scale(.82)}
+  .lgm__row{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+}
+@media (prefers-reduced-motion:reduce){
+  .lgm__track{animation:none;flex-wrap:wrap;justify-content:center;width:auto;row-gap:16px;padding:0 20px}
+  .lgm__dup,.lgm__row--rev{display:none}
+  .lgm__row{-webkit-mask-image:none;mask-image:none}
+}
