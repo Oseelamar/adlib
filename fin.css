@@ -1,0 +1,25 @@
+/* closing card: centred copy, two lines of heading, two lines of text, the TV leaning on the last button */
+.fin{padding:130px 0 110px}
+.fin__card{position:relative;overflow:hidden;isolation:isolate;border-radius:28px;padding:104px 40px 108px;text-align:center;color:#fff;background:#535BFE;
+  box-shadow:0 1px 2px rgba(25,23,79,.08),0 34px 60px -34px rgba(64,71,232,.5)}
+.fin__grad{position:absolute;inset:0;z-index:-1}
+.fin h2{color:#fff;font-size:clamp(34px,4.4vw,60px);line-height:1.04}
+.fin p{max-width:650px;margin:22px auto 0;font-size:18px;line-height:1.5;letter-spacing:-.016em;color:rgba(255,255,255,.92);text-wrap:balance}
+.fin__act{position:relative;display:flex;gap:10px;width:max-content;margin:58px auto 0}
+.fin__act .btn{height:48px;padding:0 22px;font-size:16px}
+.fin__b1{background:#fff;color:#1B1A2B}.fin__b1:hover{background:#EEEEFF}
+.fin__b2{background:#2F2CA6;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}.fin__b2:hover{background:#28258F}
+.fin__lean{position:absolute;width:62px;max-width:none;left:calc(100% - 5px);bottom:-7px}
+@media (max-width:760px){
+  .fin{padding:72px 0 64px}
+  .fin .wrap{padding:0 12px}
+  .fin__card{border-radius:22px;padding:72px 22px 76px}
+  .fin p{font-size:16px;margin-top:16px}
+  .fin__act{left:-18px}.fin__act .btn{height:46px;padding:0 17px;font-size:15px}
+  .fin__act{margin-top:50px}
+  .fin__lean{width:54px}
+}
+@media (max-width:360px){
+  .fin h2{font-size:29px}.fin__card{padding:60px 16px 64px}
+  .fin__act{gap:7px;left:-16px}.fin__act .btn{height:42px;padding:0 12px;font-size:14px}.fin__lean{width:46px}
+}
