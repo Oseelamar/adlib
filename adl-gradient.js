@@ -4,9 +4,9 @@
   const PALETTES = {
     /* purple to a soft rose pink, bridged by lavender-orchid so the two blend */
     pink: { base: [0x53, 0x5B, 0xFE], deep: [0x40, 0x47, 0xE8], soft: [0x9A, 0x9F, 0xFF], pale: [0xD8, 0xDA, 0xFF], pink: [0xE6, 0xBD, 0xF2] },
-    /* purple to a soft butter yellow. The two are opposites and turn grey when mixed, so a pale lavender ring sits between them;
+    /* purple to a soft cream-sand yellow (sampled from the user's reference). The two are opposites and turn grey when mixed, so a pale lavender ring sits between them;
        the yellow keeps to the right and low, clear of centred white text */
-    yellow: { base: [0x53, 0x5B, 0xFE], deep: [0x40, 0x47, 0xE8], soft: [0x8A, 0x90, 0xFF], pale: [0xB9, 0xBD, 0xFF], pink: [0xFF, 0xF2, 0xBE], bridge: [0xEC, 0xE2, 0xFF],
+    yellow: { base: [0x53, 0x5B, 0xFE], deep: [0x40, 0x47, 0xE8], soft: [0x8A, 0x90, 0xFF], pale: [0xB9, 0xBD, 0xFF], pink: [0xF4, 0xE4, 0xCF], bridge: [0xDF, 0xD2, 0xF2],
       /* x, y, radius, softness of the yellow and how far it drifts, by card shape: the taller the card, the lower it stays */
       at: a => a > 2 ? [1, .26, .38, .54, .08, .18] : a > 1.2 ? [1, -.02, .36, .44, .06, .08] : [.96, -.02, .32, .40, .10, .06] }
   };
@@ -14,7 +14,7 @@
   const tint = (pink, bridge) => ({ ...PALETTES.yellow, pink, bridge });
   PALETTES.peach = tint([0xFF, 0xCF, 0xB3], [0xF0, 0xD8, 0xF6]);
   PALETTES.rose  = tint([0xFF, 0xC6, 0xE4], [0xE6, 0xD2, 0xFF]);
-  PALETTES.mint  = tint([0xBD, 0xF4, 0xD6], [0xCD, 0xE0, 0xFF]);
+  PALETTES.mint  = tint([0xBB, 0xE3, 0xE0], [0xC4, 0xD2, 0xF6]);
   PALETTES.aqua  = tint([0xB4, 0xEE, 0xFB], [0xC6, 0xD9, 0xFF]);
   const PALETTE = {
     base:  [0x53, 0x5B, 0xFE],   // AdLib purple, the ground
