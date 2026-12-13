@@ -100,11 +100,14 @@
   .pm__art{height:370px}.pm__stage{scale:.84;transform-origin:50% 0}
   .pm__txt{padding:20px 24px 26px}
 }
+/* phones and small tablets: one row to swipe, the next card always peeking in */
 @media (max-width:860px){
-  .pm{grid-template-columns:1fr;gap:16px;margin-top:48px}
-  .pm__art{height:440px}.pm__stage{scale:1}
-}
-@media (max-width:620px){
+  .pm{--w:420px;--edge:32px;display:flex;gap:14px;margin:32px calc(var(--edge)*-1) 0;padding:16px var(--edge) 34px;
+    overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:0 var(--edge);overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .pm::-webkit-scrollbar{display:none}
+  .pm__card{flex:none;width:var(--w);scroll-snap-align:start}
+  .js .pm__card.reveal{opacity:1;translate:none;transition:none}
   .pm__art{height:388px}.pm__stage{scale:.88}
   .pm__txt{padding:14px 24px 24px}.pm__txt h3{font-size:20px}
   .dsp{--dw:86px;--dp:94px;height:54px}.dsp img{max-width:64px;max-height:20px;object-fit:contain}
@@ -112,6 +115,10 @@
   .gr{left:104px;width:348px}.tm{left:150px;width:296px}
   .wl{scale:.9}
 }
-@media (max-width:384px){.pm__art{height:344px}.pm__stage{scale:.78}}
-@media (max-width:345px){.pm__art{height:304px}.pm__stage{scale:.69}}
+@media (max-width:620px){
+  .pm{--w:min(84vw,350px);--edge:20px;gap:12px}
+  .pm__art{height:362px}.pm__stage{scale:.82}
+}
+@media (max-width:384px){.pm__art{height:330px}.pm__stage{scale:.75}}
+@media (max-width:345px){.pm__art{height:294px}.pm__stage{scale:.67}}
 @media (prefers-reduced-motion:reduce){.pm *{transition:none!important;animation:none!important}}
