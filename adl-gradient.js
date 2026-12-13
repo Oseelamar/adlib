@@ -3,7 +3,12 @@
 (() => {
   const PALETTES = {
     /* purple to a soft rose pink, bridged by lavender-orchid so the two blend */
-    pink: { base: [0x53, 0x5B, 0xFE], deep: [0x40, 0x47, 0xE8], soft: [0x9A, 0x9F, 0xFF], pale: [0xD8, 0xDA, 0xFF], pink: [0xE6, 0xBD, 0xF2] }
+    pink: { base: [0x53, 0x5B, 0xFE], deep: [0x40, 0x47, 0xE8], soft: [0x9A, 0x9F, 0xFF], pale: [0xD8, 0xDA, 0xFF], pink: [0xE6, 0xBD, 0xF2] },
+    /* purple to a warm yellow. The two are opposites and turn grey when mixed, so a pale lavender ring sits between them;
+       the yellow keeps to the right and low, clear of centred white text */
+    yellow: { base: [0x53, 0x5B, 0xFE], deep: [0x40, 0x47, 0xE8], soft: [0x7F, 0x85, 0xFF], pale: [0xA9, 0xAE, 0xFF], pink: [0xFF, 0xDF, 0x86], bridge: [0xEE, 0xDC, 0xF6],
+      /* x, y, radius, softness of the yellow and how far it drifts, by card shape: the taller the card, the lower it stays */
+      at: a => a > 2 ? [1, .28, .50, .36, .08, .20] : a > 1.2 ? [1, -.02, .46, .32, .06, .08] : [.96, .0, .40, .30, .10, .07] }
   };
   const PALETTE = {
     base:  [0x53, 0x5B, 0xFE],   // AdLib purple, the ground
@@ -16,7 +21,7 @@
   const FRAG = `
 precision highp float;
 uniform vec2 res; uniform float t; uniform float band; uniform float ang;
-uniform vec3 cBase, cDeep, cSoft, cPale, cPink; uniform float pinkAmt;
+uniform vec3 cBase, cDeep, cSoft, cPale, cPink; uniform float pinkAmt; uniform vec3 cBridge; uniform float bridgeAmt; uniform vec4 at; uniform vec2 sway;
 float hash(vec2 p){ return fract(sin(dot(p, vec2(41.31, 289.17))) * 15731.743); }
 float field(vec2 p, vec2 c, float r, float soft){ return 1.0 - smoothstep(r, r + soft, distance(p, c) * 2.0); }
 vec2 bend(vec2 p){
@@ -33,8 +38,9 @@ vec3 scene(vec2 p){
   col = mix(col, cDeep, field(q, c1, .80, .45));
   col = mix(col, cSoft, field(q, c2, .85, .50));
   col = mix(col, cPale, field(q, c3, .55, .40));
-  vec2 c4 = vec2(a * (.84 + .12 * sin(t * .15 + 2.4)), .50 + .22 * cos(t * .18 + .8));
-  col = mix(col, cPink, field(q, c4, .62, .42) * pinkAmt);
+  vec2 c4 = vec2(a * (at.x + sway.x * sin(t * .15 + 2.4)), at.y + sway.y * cos(t * .18 + .8));
+  col = mix(col, cBridge, field(q, c4, at.z + .16, at.w + .12) * bridgeAmt);
+  col = mix(col, cPink, field(q, c4, at.z, at.w) * pinkAmt);
   return col;
 }
 void main(){
@@ -71,7 +77,9 @@ void main(){
     const U = n => gl.getUniformLocation(pr, n);
     const set3 = (n, c) => gl.uniform3f(U(n), c[0] / 255, c[1] / 255, c[2] / 255);
     PALETTES.brand = PALETTE;
-    const usePal = name => { const P = PALETTES[name] || PALETTE; set3('cBase', P.base); set3('cDeep', P.deep); set3('cSoft', P.soft); set3('cPale', P.pale); set3('cPink', P.pink || P.pale); gl.uniform1f(U('pinkAmt'), P.pink ? 1 : 0); };
+    let accent = null;
+    const usePal = name => { const P = PALETTES[name] || PALETTE; set3('cBase', P.base); set3('cDeep', P.deep); set3('cSoft', P.soft); set3('cPale', P.pale); set3('cPink', P.pink || P.pale); gl.uniform1f(U('pinkAmt'), P.pink ? 1 : 0); set3('cBridge', P.bridge || P.pale); gl.uniform1f(U('bridgeAmt'), P.bridge ? 1 : 0); accent = P.at || null; };
+    const DEF = [.84, .50, .62, .42, .12, .22];
     usePal(host.dataset.adlGrad);
     host.adlPalette = name => { gl.useProgram(pr); usePal(name); draw(); };
     const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -86,6 +94,8 @@ void main(){
       gl.uniform1f(U('t'), time);
       gl.uniform1f(U('band'), 52 * dpr);
       gl.uniform1f(U('ang'), .78);
+      const at = accent ? accent(cv.width / cv.height) : DEF;
+      gl.uniform4f(U('at'), at[0], at[1], at[2], at[3]); gl.uniform2f(U('sway'), at[4], at[5]);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
     };
     const tick = now => { time += Math.min(now - last, 100) * .0009; last = now; draw(); raf = requestAnimationFrame(tick); };
