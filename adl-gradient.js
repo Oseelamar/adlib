@@ -10,6 +10,12 @@
       /* x, y, radius, softness of the yellow and how far it drifts, by card shape: the taller the card, the lower it stays */
       at: a => a > 2 ? [1, .26, .38, .54, .08, .18] : a > 1.2 ? [1, -.02, .36, .44, .06, .08] : [.96, -.02, .32, .40, .10, .06] }
   };
+  /* the closing card in other colours: same purples and drift as yellow, each with its own in-between tint */
+  const tint = (pink, bridge) => ({ ...PALETTES.yellow, pink, bridge });
+  PALETTES.peach = tint([0xFF, 0xCF, 0xB3], [0xF0, 0xD8, 0xF6]);
+  PALETTES.rose  = tint([0xFF, 0xC6, 0xE4], [0xE6, 0xD2, 0xFF]);
+  PALETTES.mint  = tint([0xBD, 0xF4, 0xD6], [0xCD, 0xE0, 0xFF]);
+  PALETTES.aqua  = tint([0xB4, 0xEE, 0xFB], [0xC6, 0xD9, 0xFF]);
   const PALETTE = {
     base:  [0x53, 0x5B, 0xFE],   // AdLib purple, the ground
     deep:  [0x3E, 0x45, 0xE6],   // deeper shade of the brand purple
@@ -83,7 +89,7 @@ void main(){
     usePal(host.dataset.adlGrad);
     host.adlPalette = name => { gl.useProgram(pr); usePal(name); draw(); };
     const dpr = Math.min(devicePixelRatio || 1, 2);
-    let time = Math.random() * 40, raf = 0, last = 0, visible = false;
+    let time = host.dataset.adlT ? +host.dataset.adlT : Math.random() * 40, raf = 0, last = 0, visible = false;
     const size = () => {
       const w = Math.max(1, Math.round(host.clientWidth * dpr)), h = Math.max(1, Math.round(host.clientHeight * dpr));
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
