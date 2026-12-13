@@ -4,11 +4,11 @@
   const PALETTES = {
     /* purple to a soft rose pink, bridged by lavender-orchid so the two blend */
     pink: { base: [0x53, 0x5B, 0xFE], deep: [0x40, 0x47, 0xE8], soft: [0x9A, 0x9F, 0xFF], pale: [0xD8, 0xDA, 0xFF], pink: [0xE6, 0xBD, 0xF2] },
-    /* purple to a warm yellow. The two are opposites and turn grey when mixed, so a pale lavender ring sits between them;
+    /* purple to a soft butter yellow. The two are opposites and turn grey when mixed, so a pale lavender ring sits between them;
        the yellow keeps to the right and low, clear of centred white text */
-    yellow: { base: [0x53, 0x5B, 0xFE], deep: [0x40, 0x47, 0xE8], soft: [0x7F, 0x85, 0xFF], pale: [0xA9, 0xAE, 0xFF], pink: [0xFF, 0xDF, 0x86], bridge: [0xEE, 0xDC, 0xF6],
+    yellow: { base: [0x53, 0x5B, 0xFE], deep: [0x40, 0x47, 0xE8], soft: [0x8A, 0x90, 0xFF], pale: [0xB9, 0xBD, 0xFF], pink: [0xFF, 0xF2, 0xBE], bridge: [0xEC, 0xE2, 0xFF],
       /* x, y, radius, softness of the yellow and how far it drifts, by card shape: the taller the card, the lower it stays */
-      at: a => a > 2 ? [1, .28, .50, .36, .08, .20] : a > 1.2 ? [1, -.02, .46, .32, .06, .08] : [.96, .0, .40, .30, .10, .07] }
+      at: a => a > 2 ? [1, .26, .38, .54, .08, .18] : a > 1.2 ? [1, -.02, .36, .44, .06, .08] : [.96, -.02, .32, .40, .10, .06] }
   };
   const PALETTE = {
     base:  [0x53, 0x5B, 0xFE],   // AdLib purple, the ground
@@ -21,7 +21,7 @@
   const FRAG = `
 precision highp float;
 uniform vec2 res; uniform float t; uniform float band; uniform float ang;
-uniform vec3 cBase, cDeep, cSoft, cPale, cPink; uniform float pinkAmt; uniform vec3 cBridge; uniform float bridgeAmt; uniform vec4 at; uniform vec2 sway;
+uniform vec3 cBase, cDeep, cSoft, cPale, cPink; uniform float pinkAmt; uniform vec3 cBridge; uniform float bridgeAmt; uniform vec4 at; uniform vec2 sway; uniform float grain;
 float hash(vec2 p){ return fract(sin(dot(p, vec2(41.31, 289.17))) * 15731.743); }
 float field(vec2 p, vec2 c, float r, float soft){ return 1.0 - smoothstep(r, r + soft, distance(p, c) * 2.0); }
 vec2 bend(vec2 p){
@@ -55,7 +55,7 @@ void main(){
   vec3 b = scene(dir * along + perp * (k + side * 2.0 - 1.0 + .5) * bw);
   float edge = smoothstep(0.0, 1.5 / band, abs(u - (k + side)));
   vec3 col = mix(mix(b, a, .5), a, edge);
-  col *= 1.0 - hash(gl_FragCoord.xy * .7 + floor(t * 8.0)) * .045;
+  col *= 1.0 - hash(gl_FragCoord.xy * .7 + floor(t * 8.0)) * grain;
   gl_FragColor = vec4(col, 1.0);
 }`;
 
@@ -95,7 +95,7 @@ void main(){
       gl.uniform1f(U('band'), 52 * dpr);
       gl.uniform1f(U('ang'), .78);
       const at = accent ? accent(cv.width / cv.height) : DEF;
-      gl.uniform4f(U('at'), at[0], at[1], at[2], at[3]); gl.uniform2f(U('sway'), at[4], at[5]);
+      gl.uniform4f(U('at'), at[0], at[1], at[2], at[3]); gl.uniform2f(U('sway'), at[4], at[5]); gl.uniform1f(U('grain'), accent ? .014 : .045);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
     };
     const tick = now => { time += Math.min(now - last, 100) * .0009; last = now; draw(); raf = requestAnimationFrame(tick); };
