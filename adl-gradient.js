@@ -19,6 +19,8 @@
   /* the lightest one: pale lavender waves with a breath of orchid, for panels that hold white cards and dark text */
   PALETTES.lilac = { base: [0xE4, 0xE6, 0xFF], deep: [0xCD, 0xD1, 0xFF], soft: [0xEF, 0xEF, 0xFF], pale: [0xFB, 0xFB, 0xFF], pink: [0xF3, 0xE1, 0xFB], bridge: [0xEA, 0xE4, 0xFF],
     at: () => [.86, .42, .55, .46, .12, .20] };
+  /* purples only, dark to light: no pink in it at all */
+  PALETTES.violet = { base: [0x4A, 0x51, 0xEE], deep: [0x2B, 0x30, 0xB8], soft: [0x64, 0x6B, 0xF8], pale: [0x93, 0x99, 0xFF] };
   const PALETTE = {
     base:  [0x53, 0x5B, 0xFE],   // AdLib purple, the ground
     deep:  [0x3E, 0x45, 0xE6],   // deeper shade of the brand purple
@@ -69,6 +71,7 @@ void main(){
 }`;
 
   const mount = host => {
+    if (host.adlOn) return; host.adlOn = true;
     const cv = document.createElement('canvas');
     cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block';
     cv.setAttribute('aria-hidden', 'true');
@@ -89,7 +92,11 @@ void main(){
     let accent = null;
     const usePal = name => { const P = PALETTES[name] || PALETTE; set3('cBase', P.base); set3('cDeep', P.deep); set3('cSoft', P.soft); set3('cPale', P.pale); set3('cPink', P.pink || P.pale); gl.uniform1f(U('pinkAmt'), P.pink ? 1 : 0); set3('cBridge', P.bridge || P.pale); gl.uniform1f(U('bridgeAmt'), P.bridge ? 1 : 0); accent = P.at || null; };
     const DEF = [.84, .50, .62, .42, .12, .22];
-    usePal(host.dataset.adlGrad);
+    /* data-adl-phone names a different palette for phones */
+    const small = matchMedia('(max-width: 760px)');
+    const pick = () => small.matches && host.dataset.adlPhone || host.dataset.adlGrad;
+    usePal(pick());
+    if (host.dataset.adlPhone) small.addEventListener('change', () => host.adlPalette(pick()));
     host.adlPalette = name => { gl.useProgram(pr); usePal(name); draw(); };
     const dpr = Math.min(devicePixelRatio || 1, 2);
     let time = host.dataset.adlT ? +host.dataset.adlT : Math.random() * 40, raf = 0, last = 0, visible = false;
@@ -119,6 +126,7 @@ void main(){
     host.adlSync = () => { size(); draw(); sync(); };
     size(); draw();
   };
+  window.adlGradMount = (host, name) => { host.dataset.adlGrad = name; mount(host); };
   const init = () => document.querySelectorAll('[data-adl-grad]').forEach(mount);
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', init) : init();
 })();
