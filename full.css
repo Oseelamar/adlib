@@ -74,3 +74,12 @@
 .lgm .lgm__t{width:216px;margin-right:20px;box-shadow:0 0 0 1px rgba(38,36,90,.045),0 2px 4px rgba(38,36,90,.03),0 8px 16px -6px rgba(38,36,90,.06),0 18px 32px -14px rgba(38,36,90,.12)}
 .lgm .lgm__t:hover{box-shadow:0 0 0 1px rgba(83,91,254,.16),0 2px 4px rgba(38,36,90,.03),0 10px 20px -8px rgba(83,91,254,.14),0 22px 36px -16px rgba(83,91,254,.24)}
 @media (max-width:760px){.lgm .lgm__t{width:156px;margin-right:14px}.lgm .lgm__row + .lgm__row{margin-top:-74px}}
+
+/* the same off-white from the teams section down to the footer. The platform section keeps the page's older tone;
+   the change happens behind the Reach panel, so there is no visible line. */
+:root{--bg:#F8F9FE}
+#platform,#reach{display:flow-root;margin-top:0}
+#platform{padding-top:110px;background:#F6F5F3}
+#reach{padding-top:24px;background:linear-gradient(#F6F5F3 30%,#F8F9FE 80%)}
+@media (max-width:760px){#platform{padding-top:72px}}
+.foot{--line:#E3E5F1}.foot__word{background:#E5E7F4}
