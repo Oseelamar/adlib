@@ -1,5 +1,5 @@
 // node light.js in.raw W H out.raw strokePx  : re-inks a doodle with fine even lines and smooth pale shading
-const fs=require('fs');const [,,inp,w,h,out,sw,opt]=process.argv;const W=+w,H=+h,N=W*H,o=Object.assign({thr:.74,prune:22,shade:.42,ink:[43,42,64],tone:[176,174,222],sig:170,blob:0},JSON.parse(opt||'{}'));
+const fs=require('fs');const [,,inp,w,h,out,sw,opt]=process.argv;const W=+w,H=+h,N=W*H,o=Object.assign({thr:.74,prune:22,shade:.42,ink:[43,42,64],tone:[176,174,222],sig:170,blob:0,cell:1.75,dens:.95,grain:[74,72,112]},JSON.parse(opt||'{}'));
 const A=fs.readFileSync(inp);const D=new Float32Array(N),al=new Uint8Array(N);
 for(let i=0;i<N;i++){const a=A[i*4+3]/255,l=(A[i*4]*.3+A[i*4+1]*.59+A[i*4+2]*.11)/255;al[i]=A[i*4+3];D[i]=a*(1-l)/.933}
 function blur(s,sg){const r=Math.ceil(sg*2.6),k=[];let t=0;for(let i=-r;i<=r;i++){const v=Math.exp(-i*i/(2*sg*sg));k.push(v);t+=v}
@@ -74,9 +74,14 @@ let s=new Float32Array(N),t=new Float32Array(N);for(let i=0;i<N;i++)s[i]=cond[i]
 for(let k=0;k<o.sig;k++){for(let y=1;y<H-1;y++)for(let i=y*W+1,e=y*W+W-1;i<e;i++){if(!cond[i])continue;const c=s[i];t[i]=c+.22*((cond[i-1]?s[i-1]-c:0)+(cond[i+1]?s[i+1]-c:0)+(cond[i-W]?s[i-W]-c:0)+(cond[i+W]?s[i+W]-c:0))}[s,t]=[t,s]}
 const f=cond.slice();q=[];for(let i=0;i<N;i++)if(f[i])q.push(i);for(let h=0;h<q.length;h++){const i=q[h];for(const d of [-1,1,-W,W]){const j=i+d;if(j>=0&&j<N&&!f[j]){f[j]=1;s[j]=s[i];q.push(j)}}}
 s=blur(s,1.6);const inside=new Float32Array(N);for(let i=0;i<N;i++)inside[i]=lab[i]==1?1:0;const bo=blur(inside,1);
+// light dusting: tiny soft particles, spaced out, thicker toward the shaded edge and thinning into the white
+const dust=new Float32Array(N);if(o.k){const k=o.k,cell=Math.max(2,k*o.cell),wide=blur(s,3.2*k);let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+ for(let cy=0;cy<H/cell;cy++)for(let cx=0;cx<W/cell;cx++){const x=(cx+.1+rnd()*.8)*cell,y=(cy+.1+rnd()*.8)*cell,r1=rnd(),r2=rnd(),r3=rnd();if(x>=W||y>=H)continue;const i=(y|0)*W+(x|0);
+  if(I2[i]>.03)continue;const inb=lab[i]==1&&bo[i]>.9;if(!inb&&!(o.ground&&y>o.ground))continue;if((o.nodust||[]).some(z=>x>z[0]&&y>z[1]&&x<z[2]&&y<z[3]))continue;const d=inb?Math.min(1,s[i]*.75+wide[i]*.45):Math.min(1,s[i]*1.15);if(d<.035||r1>Math.pow(d,.8)*o.dens)continue;
+  const rr=k*(.26+.2*r2),op=.45+.45*r3,q=Math.ceil(rr+1);for(let Y=-q;Y<=q;Y++)for(let X=-q;X<=q;X++){const xx=(x|0)+X,yy=(y|0)+Y;if(xx<0||yy<0||xx>=W||yy>=H)continue;const v=Math.min(1,Math.max(0,rr+.5-Math.hypot(xx-x,yy-y)))*op,j=yy*W+xx;if(v>dust[j])dust[j]=v}}}
 const O=Buffer.alloc(N*4);
 for(let i=0;i<N;i++){let v=Math.min(1,Math.max(0,(s[i]-.03)/.62));v=v*v*(3-2*v)*.5+v*.5;const sa=v*o.shade*(1+0),ia=Math.min(1,Math.max(0,I2[i]*1.25-.1)),b=bo[i];
  // body white, tone, ink
- let a=b,c=[255,255,255];const ov=(col,x)=>{const na=x+a*(1-x);if(na>0)c=c.map((p,k)=>(col[k]*x+p*a*(1-x))/na);a=na};ov(o.tone,sa*(b+(1-b)*.8)/1);ov(o.ink,ia);
+ let a=b,c=[255,255,255];const ov=(col,x)=>{const na=x+a*(1-x);if(na>0)c=c.map((p,k)=>(col[k]*x+p*a*(1-x))/na);a=na};ov(o.tone,sa*(b+(1-b)*.8)/1);if(dust[i])ov(o.grain,dust[i]*(1-ia));ov(o.ink,ia);
  O[i*4]=c[0];O[i*4+1]=c[1];O[i*4+2]=c[2];O[i*4+3]=a*255}
 fs.writeFileSync(out,O);
