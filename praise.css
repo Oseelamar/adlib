@@ -14,8 +14,8 @@
 .by b{display:block;font-size:15px;font-weight:500;color:var(--ink);letter-spacing:-.018em}
 .one{padding:96px 0 60px}
 .one .aw{margin-top:40px}
-.one__q{max-width:960px;margin:88px auto 0}
-.one__q blockquote{font-size:clamp(23px,2.75vw,38px);line-height:1.24;letter-spacing:-.04em;text-align:center;text-wrap:pretty}
+.one__q{max-width:800px;margin:88px auto 0}
+.one__q blockquote{font-size:clamp(19px,1.95vw,27px);line-height:1.46;letter-spacing:-.016em;text-align:center;text-wrap:pretty}
 .one__q .w{opacity:.22}
 .one__q .by{justify-content:center;margin-top:36px}
 /* in the testimonials section the awards come first, on their own */
@@ -24,6 +24,6 @@
 @media (max-width:760px){
   .one{padding:64px 0 24px}.one .aw{margin-top:30px}.one__q{margin-top:56px}
   .aw{gap:8px}.aw li:nth-child(3){flex-basis:150px}
-  .one__q blockquote{text-align:left;text-wrap:wrap;line-height:1.28}.one__q .by{justify-content:flex-start;margin-top:26px}
+  .one__q blockquote{text-align:left;text-wrap:wrap;line-height:1.5}.one__q .by{justify-content:flex-start;margin-top:26px}
   .proof .aw--lead{margin-bottom:72px}.proof .tile--mint{grid-column:auto}
 }
