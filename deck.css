@@ -43,3 +43,14 @@
   .rv blockquote{font-size:18px}
 }
 @media (prefers-reduced-motion:reduce){.deck .rv{transition:none!important}}
+
+/* smaller award badges, beside the reviews and in the row near the hero */
+.proof--deck .dk__aw{width:284px;gap:16px 19px;margin-top:34px}
+.proof--deck .dk__aw li,.proof--deck .dk__aw li:nth-child(3){flex:0 0 82px}
+.one .aw{gap:clamp(10px,2vw,28px)}
+.one .aw li{flex-basis:92px}.one .aw li:nth-child(3){flex-basis:104px}
+@media (max-width:760px){
+  .proof--deck .dk__aw{width:226px;gap:12px 14px;margin:26px 0 0}
+  .proof--deck .dk__aw li,.proof--deck .dk__aw li:nth-child(3){flex:0 0 66px}
+  .one .aw{gap:9px}.one .aw li{flex-basis:54px}.one .aw li:nth-child(3){flex-basis:61px}
+}
