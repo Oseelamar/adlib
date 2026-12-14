@@ -1,0 +1,9 @@
+/* Section headings rise into place, line by line, from behind a hidden edge (heads.js) */
+.js [data-rise]{visibility:hidden;animation:headsafe 0s 5s forwards}
+.js [data-rise].ready{visibility:visible;animation:none}
+@keyframes headsafe{to{visibility:visible}}
+/* each word sits in its own window; the padding keeps letter edges and tails from being cut off */
+.hrise{display:inline-block;overflow:hidden;overflow:clip;vertical-align:top;padding:.14em .08em .2em;margin:-.14em -.08em -.2em}
+.hrise>span{display:inline-block;transform:translateY(128%);will-change:transform}
+.play .hrise>span{transform:none;transition:transform 1.05s cubic-bezier(.2,.75,.2,1);transition-delay:var(--w,0ms)}
+@media (prefers-reduced-motion:reduce){.js [data-rise]{visibility:visible}}

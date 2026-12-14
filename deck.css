@@ -1,0 +1,43 @@
+/* Testimonials on full.html: the review deck from the first landing page, in this page's type.
+   SWITCH: <section class="proof is-deck"> shows this layout, <section class="proof is-bento"> brings the old cards back. */
+.proof.is-deck .proof--bento,.proof.is-bento .proof--deck{display:none}
+.proof--deck{display:grid;grid-template-columns:.86fr 1.14fr;gap:clamp(36px,6vw,88px);align-items:center}
+.proof--deck h2{font-size:clamp(32px,3.5vw,48px);line-height:1.08}
+.proof--deck .rate{justify-content:flex-start;margin-top:30px}
+.proof--deck .dk__art{display:block;width:min(100%,400px);height:auto;margin-top:40px}
+.deck__stage{border-radius:28px;padding:56px 56px 32px;background-color:var(--purple);background-image:radial-gradient(circle,rgba(255,255,255,.24) 1.3px,transparent 1.7px);background-size:10px 10px;min-width:0;overflow:hidden}
+.deck{position:relative;max-width:480px;margin:auto;padding-top:34px;display:grid;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.deck:active{cursor:grabbing}
+.deck .rv{grid-area:1/1;display:flex;flex-direction:column;gap:22px;min-height:350px;padding:30px;border-radius:20px;background:#fff;box-shadow:0 24px 50px -24px rgba(13,15,60,.55);transition:opacity .55s ease,transform .75s cubic-bezier(.22,1,.36,1)}
+.deck .rv[data-pos="0"]{z-index:5;transform:translateX(var(--x,0px))}
+.deck .rv[data-pos="1"]{z-index:4;opacity:.9;transform:translateY(-18px) scale(.95)}
+.deck .rv[data-pos="2"]{z-index:3;opacity:.6;transform:translateY(-34px) scale(.9)}
+.deck .rv[data-pos="x"]{z-index:1;opacity:0;transform:translateY(-44px) scale(.86);pointer-events:none}
+.deck .rv[data-pos="out"]{z-index:6;opacity:0;transform:translate(calc(var(--x,0px) + var(--s,1)*56px),60px) rotate(calc(var(--s,1)*5deg))}
+.deck.drag .rv[data-pos="0"]{transition:none}
+.rv__top{display:flex;align-items:center;justify-content:space-between}
+.rv__top img{width:22px;height:22px}
+.rv .stars{display:flex;gap:2px;color:#FF492C}
+.rv .stars svg{width:15px;height:15px;fill:currentColor}
+.rv blockquote{font-size:20px;line-height:1.48;letter-spacing:-.012em;color:var(--ink);text-wrap:pretty}
+.rv .by{margin-top:auto}
+.rv .av{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;font-size:14px;font-weight:600;font-style:normal;background:var(--bg2);color:var(--fg2)}
+.rv .av img{width:100%;height:100%;object-fit:cover}
+.deck__nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:26px}
+.deck__nav button{display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:50%;background:#fff;color:#1B1A2B;cursor:pointer;transition:background-color .25s,color .25s}
+.deck__nav button:hover{background:#1B1A2B;color:#fff}
+.deck__nav button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.deck__nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.deck__nav span{min-width:48px;font-size:14px;color:#fff;text-align:center;font-variant-numeric:tabular-nums}
+@media (max-width:1000px){
+  .proof--deck{grid-template-columns:1fr;gap:40px}
+  .proof--deck .dk__art{display:none}
+  .proof--deck h2{max-width:620px}
+}
+@media (max-width:760px){
+  .proof--deck .rate{margin-top:22px}
+  .deck__stage{margin:0 -8px;padding:32px 16px 24px;border-radius:22px}
+  .deck .rv{min-height:380px;padding:24px}
+  .rv blockquote{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){.deck .rv{transition:none!important}}
