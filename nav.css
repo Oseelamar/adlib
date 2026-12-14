@@ -33,19 +33,19 @@
   .mega{position:absolute;left:0;top:100%;padding-top:10px;pointer-events:none;opacity:0;translate:0 -6px;transition:opacity .2s ease,translate .3s cubic-bezier(.22,1,.36,1)}
   .mega[hidden]{display:none}
   .mega.on{opacity:1;translate:0 0;pointer-events:auto}
-  .mega__p{position:relative;overflow:hidden;border-radius:22px;background:#fff;box-shadow:0 0 0 1px rgba(70,68,150,.07),0 4px 8px -2px rgba(50,48,130,.05),0 18px 36px -10px rgba(50,48,130,.14),0 44px 80px -28px rgba(50,48,130,.26)}
-  .mega.move{transition:opacity .2s ease,translate .3s cubic-bezier(.22,1,.36,1),left .45s cubic-bezier(.22,1,.36,1)}
-  .mega.move .mega__p{transition:width .45s cubic-bezier(.22,1,.36,1),height .45s cubic-bezier(.22,1,.36,1)}
-  .mm{position:absolute;left:0;top:0;padding:12px;visibility:hidden;opacity:0;transition:opacity .16s ease,visibility 0s .16s}
+  .mega__p{position:relative;container-type:inline-size;overflow:hidden;border-radius:22px;background:#fff;box-shadow:0 0 0 1px rgba(70,68,150,.07),0 4px 8px -2px rgba(50,48,130,.05),0 18px 36px -10px rgba(50,48,130,.14),0 44px 80px -28px rgba(50,48,130,.26)}
+  .nav.is-stuck .nav__bar{max-width:940px}
+  .mega.move .mega__p{transition:height .45s cubic-bezier(.22,1,.36,1)}
+  .mm{position:absolute;left:0;top:0;width:100%;padding:12px;visibility:hidden;opacity:0;transition:opacity .16s ease,visibility 0s .16s}
   .mm.on{visibility:visible;opacity:1;transition:opacity .28s ease .06s}
   .mm.on .mm__a,.mm.on .mm__t,.mm.on .mm__strip,.mm.on .mm__card,.mm.on .mm__h{animation:mmIn .5s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0)*18ms + 30ms)}
   @keyframes mmIn{from{opacity:0;transform:translateY(8px)}}
   .mm__a{padding:10px 14px 10px 10px}
-  .mm--plat{width:868px;display:grid;grid-template-columns:224px 1fr;gap:12px}
+  .mm--plat{display:grid;grid-template-columns:224px 1fr;gap:12px}
   .mm__card{padding:20px}
   .mm__grid{display:grid;grid-template-columns:1fr 1fr;gap:4px}
   .mm--plat .mm__a{padding:14px 12px 14px 12px}
-  .mm--sol{width:940px;display:grid;grid-template-columns:1.3fr 1fr;gap:0 12px}
+  .mm--sol{display:grid;grid-template-columns:1.3fr 1fr;gap:0 12px}
   .mm__col{padding:8px 0 10px}
   .mm__h{padding:4px 12px 10px}
   .mm__list{display:grid;grid-template-columns:1fr 1fr;gap:2px}
@@ -53,14 +53,30 @@
   .mm--sol .mm__a .mm__ic{width:34px;height:34px;border-radius:10px}.mm--sol .mm__a .mm__ic svg{width:21px;height:21px}
   .mm__col--ind{border-left:1px solid #ECEDF8;padding-left:12px}
   .mm__t{display:flex;align-items:center;min-height:39px;padding:6px 10px;border-radius:10px;font-size:14px;line-height:1.25;letter-spacing:-.014em;color:#2C2A44;transition:background .2s}
-  .mm--tools{width:640px}
+  .mm--tools{display:grid;grid-template-columns:1fr 226px;gap:12px}
   .mm__strip{margin-top:8px;padding:12px 18px 12px 12px;background:#F8F9FE}
   .mm--sol .mm__strip{grid-column:1/-1}
   .mm__strip .mm__ic{background:#fff;box-shadow:0 0 0 1px rgba(70,68,150,.07)}
   .mm__strip .mm__go{margin-left:auto;color:#535BFE}
+  /* the strip becomes an upright card when it sits in its own column */
+  .mm--tools .mm__strip{position:relative;margin:0;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:18px;border-radius:16px}
+  .mm--tools .mm__strip .mm__go{position:absolute;right:18px;top:29px}
 }
-@media (min-width:761px) and (max-width:980px){.mm--plat,.mm--sol{width:calc(100vw - 32px)}.mm__t{min-height:37px}}
-@media (min-width:761px) and (max-width:900px){.nav__links>a,.nav__t{padding:0 8px;font-size:13.5px}.nav__bar{gap:12px}.mm--plat{grid-template-columns:190px 1fr}.mm--plat small{display:none}.mm--plat .mm__card small{display:block}}
+@media (min-width:761px) and (max-width:900px){.nav__links>a,.nav__t{padding:0 8px;font-size:13.5px}.nav__bar{gap:12px}}
+/* the panel is always exactly as wide as the bar, so the layouts follow the panel, not the screen */
+@container (min-width:1040px){
+  .mm--plat{grid-template-columns:270px 1fr}.mm--plat .mm__grid{grid-template-columns:repeat(3,1fr)}.mm--plat .mm__a{padding:20px 14px}
+  .mm--sol{grid-template-columns:1.34fr 1fr 220px}
+  .mm--sol .mm__strip{grid-column:auto;margin:0;position:relative;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:18px;border-radius:16px}
+  .mm--sol .mm__strip .mm__go{position:absolute;right:18px;top:29px}
+  .mm--tools{grid-template-columns:1fr;gap:8px}.mm--tools .mm__grid{grid-template-columns:repeat(4,1fr)}
+  .mm--tools .mm__a{padding:14px 10px}
+  .mm--tools .mm__strip{flex-direction:row;align-items:center;padding:12px 18px 12px 12px}.mm--tools .mm__strip .mm__go{position:static}
+}
+@container (max-width:900px){
+  .mm__t{min-height:37px}.mm--plat{grid-template-columns:190px 1fr}.mm--plat .mm__a small{display:none}
+  .mm--tools{grid-template-columns:1fr}.mm--tools .mm__strip{flex-direction:row;align-items:center;padding:12px 18px 12px 12px}.mm--tools .mm__strip .mm__go{position:static}
+}
 
 @media (max-width:760px){
   .nav__links{gap:0;align-items:stretch}

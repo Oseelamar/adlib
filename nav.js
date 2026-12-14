@@ -6,16 +6,20 @@
   let cur = -1, off = 0, hide = 0;
   const mark = () => { T.forEach((t, k) => t.setAttribute('aria-expanded', k === cur)); M.forEach((m, k) => m.classList.toggle('on', k === cur)); };
 
+  /* the panel shares both edges with the bar, also while the bar is changing width */
+  const bar = nav.firstElementChild;
+  const fit = () => {
+    if (cur < 0 || phone.matches) return;
+    const b = bar.getBoundingClientRect(); mega.style.left = b.left + 'px'; pane.style.width = b.width + 'px'; pane.style.height = M[cur].offsetHeight + 'px';
+  };
+  new ResizeObserver(fit).observe(bar);
+
   const open = i => {
     clearTimeout(off); clearTimeout(hide);
     if (phone.matches || i === cur) return;
     const gliding = cur > -1 && mega.classList.contains('on');
     mega.hidden = false; cur = i; mark(); nav.classList.add('has-open');
-    const m = M[i], w = m.offsetWidth, t = T[i].getBoundingClientRect(), vw = document.documentElement.clientWidth,
-      bar = nav.firstElementChild.getBoundingClientRect(), lo = bar.width >= w ? bar.left : 16, hi = bar.width >= w ? bar.right : vw - 16;
-    mega.classList.toggle('move', gliding);
-    mega.style.left = Math.round(Math.max(lo, Math.min(hi - w, t.left + t.width / 2 - w / 2))) + 'px';
-    pane.style.width = w + 'px'; pane.style.height = m.offsetHeight + 'px';
+    mega.classList.toggle('move', gliding); fit();
     if (!gliding) mega.offsetWidth;
     mega.classList.add('on');
   };
