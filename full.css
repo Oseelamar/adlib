@@ -50,3 +50,10 @@
   .finb input{padding:0 8px 0 10px;font-size:16px;letter-spacing:-.02em}.finb .btn{padding:0 15px}
   .finb__tv{position:static;width:124px;margin:26px 0 -3px auto}
 }
+
+/* footer: just the wordmark, no illustration */
+.foot__mark{margin-top:44px;padding-bottom:56px}
+@media (max-width:760px){.foot__mark{margin-top:20px;padding-bottom:28px}}
+
+/* finer illustrations: the unselected team cards need less fading to stay readable */
+.ttabs [role=tab][aria-selected=false] .ttabs__art img{opacity:.8}
