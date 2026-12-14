@@ -8,7 +8,7 @@
 .nav__t:focus-visible,.nav__links>a:focus-visible,.mega a:focus-visible{outline:2px solid #535BFE;outline-offset:-2px}
 .mm b{font-weight:500}
 .mm small{font-size:13px;line-height:1.35;letter-spacing:-.008em;color:#6C6A80}
-.mm__a,.mm__strip{display:flex;align-items:center;gap:12px;border-radius:13px;color:#1B1A2B;transition:background .2s}
+.mm__a{display:flex;align-items:center;gap:12px;border-radius:13px;color:#1B1A2B;transition:background .2s}
 .mm__tx{display:grid;gap:2px;min-width:0}
 .mm__tx b{font-size:14.5px;line-height:1.3;letter-spacing:-.018em}
 .mm__ic{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:11px;background:#F1F2FE;color:#535BFE;transition:background .25s,color .25s}
@@ -23,9 +23,9 @@
 .mm__card .mm__go{position:absolute;top:16px;right:16px;width:34px;height:34px;padding:8px;border-radius:50%;background:#fff;color:#535BFE}
 
 @media (hover:hover){
-  .mm__a:hover,.mm__strip:hover,.mm__t:hover{background:#F4F5FE}
-  .mm__a:hover .mm__ic,.mm__strip:hover .mm__ic{background:#535BFE;color:#fff}
-  .mm__strip:hover .mm__go,.mm__card:hover .mm__go{transform:translateX(3px)}
+  .mm__a:hover,.mm__t:hover{background:#F4F5FE}
+  .mm__a:hover .mm__ic{background:#535BFE;color:#fff}
+  .mm__card:hover .mm__go{transform:translateX(3px)}
 }
 
 @media (min-width:761px){
@@ -38,7 +38,7 @@
   .mega.move .mega__p{transition:height .45s cubic-bezier(.22,1,.36,1)}
   .mm{position:absolute;left:0;top:0;width:100%;padding:12px;visibility:hidden;opacity:0;transition:opacity .16s ease,visibility 0s .16s}
   .mm.on{visibility:visible;opacity:1;transition:opacity .28s ease .06s}
-  .mm.on .mm__a,.mm.on .mm__t,.mm.on .mm__strip,.mm.on .mm__card,.mm.on .mm__h{animation:mmIn .5s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0)*18ms + 30ms)}
+  .mm.on .mm__a,.mm.on .mm__t,.mm.on .mm__card,.mm.on .mm__h{animation:mmIn .5s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0)*18ms + 30ms)}
   @keyframes mmIn{from{opacity:0;transform:translateY(8px)}}
   .mm__a{padding:10px 14px 10px 10px}
   .mm--plat{display:grid;grid-template-columns:224px 1fr;gap:12px}
@@ -53,29 +53,15 @@
   .mm--sol .mm__a .mm__ic{width:34px;height:34px;border-radius:10px}.mm--sol .mm__a .mm__ic svg{width:21px;height:21px}
   .mm__col--ind{border-left:1px solid #ECEDF8;padding-left:12px}
   .mm__t{display:flex;align-items:center;min-height:39px;padding:6px 10px;border-radius:10px;font-size:14px;line-height:1.25;letter-spacing:-.014em;color:#2C2A44;transition:background .2s}
-  .mm--tools{display:grid;grid-template-columns:1fr 226px;gap:12px}
-  .mm__strip{margin-top:8px;padding:12px 18px 12px 12px;background:#F8F9FE}
-  .mm--sol .mm__strip{grid-column:1/-1}
-  .mm__strip .mm__ic{background:#fff;box-shadow:0 0 0 1px rgba(70,68,150,.07)}
-  .mm__strip .mm__go{margin-left:auto;color:#535BFE}
-  /* the strip becomes an upright card when it sits in its own column */
-  .mm--tools .mm__strip{position:relative;margin:0;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:18px;border-radius:16px}
-  .mm--tools .mm__strip .mm__go{position:absolute;right:18px;top:29px}
 }
 @media (min-width:761px) and (max-width:900px){.nav__links>a,.nav__t{padding:0 8px;font-size:13.5px}.nav__bar{gap:12px}}
 /* the panel is always exactly as wide as the bar, so the layouts follow the panel, not the screen */
 @container (min-width:1040px){
   .mm--plat{grid-template-columns:270px 1fr}.mm--plat .mm__grid{grid-template-columns:repeat(3,1fr)}.mm--plat .mm__a{padding:20px 14px}
-  .mm--sol{grid-template-columns:1.34fr 1fr 220px}
-  .mm--sol .mm__strip{grid-column:auto;margin:0;position:relative;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:18px;border-radius:16px}
-  .mm--sol .mm__strip .mm__go{position:absolute;right:18px;top:29px}
-  .mm--tools{grid-template-columns:1fr;gap:8px}.mm--tools .mm__grid{grid-template-columns:repeat(4,1fr)}
-  .mm--tools .mm__a{padding:14px 10px}
-  .mm--tools .mm__strip{flex-direction:row;align-items:center;padding:12px 18px 12px 12px}.mm--tools .mm__strip .mm__go{position:static}
+  .mm--sol{grid-template-columns:1.3fr 1fr}
 }
 @container (max-width:900px){
   .mm__t{min-height:37px}.mm--plat{grid-template-columns:190px 1fr}.mm--plat .mm__a small{display:none}
-  .mm--tools{grid-template-columns:1fr}.mm--tools .mm__strip{flex-direction:row;align-items:center;padding:12px 18px 12px 12px}.mm--tools .mm__strip .mm__go{position:static}
 }
 
 @media (max-width:760px){
@@ -89,13 +75,12 @@
   .mmx.on{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .45s cubic-bezier(.22,1,.36,1)}
   .mmx>.mm{min-height:0;overflow:hidden}
   .mm .mm__card{min-height:118px;padding:16px;margin:2px 0 8px}
-  .mm__a,.mm .mm__strip{padding:8px 6px!important;gap:12px;border:0!important}
+  .mm__a{padding:8px 6px!important;gap:12px;border:0!important}
   .mm__tx b{font-size:15.5px}.mm__ic{width:38px;height:38px}
   .mm__h{padding:8px 6px 6px}
   .mm--sol .mm__list{display:grid;grid-template-columns:1fr 1fr}.mm--sol .mm__a .mm__ic{width:32px;height:32px;border-radius:9px}.mm--sol .mm__a .mm__ic svg{width:20px;height:20px}
   .mm--sol .mm__a{gap:9px;padding:6px!important}.mm--sol .mm__a .mm__tx b{font-size:14.5px}
   .mm__t{display:flex;align-items:center;min-height:42px;padding:4px 6px!important;font-size:14.5px;line-height:1.25;letter-spacing:-.014em;color:#2C2A44;border:0!important}
   .mm>:last-child{margin-bottom:14px}
-  .mm__strip .mm__go{margin-left:auto;margin-right:6px;color:#535BFE}
 }
 @media (prefers-reduced-motion:reduce){.mega,.mega__p,.mm,.mmx{transition:none!important}.mm.on *{animation:none!important}}
