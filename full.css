@@ -64,7 +64,7 @@
 .pfx .is-reach2 .pf__actions .fin__b1,.is-reach2 .pf__actions .fin__b1{color:#1B1A2B}.pfx .is-reach2 .pf__actions .fin__b2{color:#fff}
 
 /* hero down to the single testimonial: a clean, cool off-white that melts into the page colour at the end */
-.air{display:flow-root;--bg:#F8F9FE;background:linear-gradient(#F8F9FE calc(100% - 180px),#F6F5F3)}
+.air{display:flow-root;--bg:#F8F9FE;background:#F8F9FE}
 
 /* partners: twelve logos, six per line. The rows are narrower than one set, so a logo is never on screen twice,
    and the padding gives the card shadows room (it is pulled back with margins, so the spacing stays the same). */
@@ -75,11 +75,27 @@
 .lgm .lgm__t:hover{box-shadow:0 0 0 1px rgba(83,91,254,.16),0 2px 4px rgba(38,36,90,.03),0 10px 20px -8px rgba(83,91,254,.14),0 22px 36px -16px rgba(83,91,254,.24)}
 @media (max-width:760px){.lgm .lgm__t{width:156px;margin-right:14px}.lgm .lgm__row + .lgm__row{margin-top:-74px}}
 
-/* the same off-white from the teams section down to the footer. The platform section keeps the page's older tone;
-   the change happens behind the Reach panel, so there is no visible line. */
+/* one off-white for the whole page */
 :root{--bg:#F8F9FE}
 #platform,#reach{display:flow-root;margin-top:0}
-#platform{padding-top:110px;background:#F6F5F3}
-#reach{padding-top:24px;background:linear-gradient(#F6F5F3 30%,#F8F9FE 80%)}
+#platform{padding-top:110px}
+#reach{padding-top:24px}
 @media (max-width:760px){#platform{padding-top:72px}}
-.foot{--line:#E3E5F1}.foot__word{background:#E5E7F4}
+
+/* greys that lean to the brand purple, as a Tailwind-style scale: 50 page, 100 tracks, 150 quiet buttons, 200 hover, lines */
+:root{--p50:#F8F9FE;--p100:#EEEFFD;--p150:#E7E8FC;--p200:#DADCFA;--grey:var(--p150);--line:#E4E5F3;--line2:#D6D8EC;--ink2:#46445A;--mute:#6C6A80}
+.btn--grey{color:#1F1D3D}.btn--grey:hover{background:var(--p200)}
+.nav__burger i{background:#1F1D3D}
+.nav.is-stuck .nav__bar{box-shadow:0 0 0 1px rgba(70,68,150,.06),0 8px 30px -6px rgba(50,48,130,.12)}
+.pfx .pf.is-tabs{background:#fff}
+.pfx .duo__bar{background:var(--p100)}
+.pfx .duo__tabs button[aria-selected=true]{box-shadow:0 0 0 1px rgba(70,68,150,.07),0 1px 3px rgba(50,48,130,.09)}
+.foot{padding-bottom:56px}
+@media (max-width:760px){.foot{padding-bottom:36px}.nav .nav__bar{box-shadow:0 0 0 1px rgba(70,68,150,.06),0 8px 30px -6px rgba(50,48,130,.12)}}
+/* the product panel's small greys, same scale */
+.pfx .tb__tag{background:#EEEFFB}
+.pfx .tb__btn--ghost{background:#EEEFFB}
+.pfx .th{background:#FAFAFF}
+.pfx .tr{border-bottom:1px solid #EFF0FB}
+.pfx .tb__url{background:#FAFAFF}
+.pfx .wh{background:#EEEFFB}

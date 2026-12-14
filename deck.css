@@ -7,7 +7,8 @@
 /* the five awards: three on top, two below */
 .proof--deck .dk__aw{flex-wrap:wrap;justify-content:center;gap:22px 26px;width:min(100%,400px);margin-top:40px}
 .proof--deck .dk__aw li,.proof--deck .dk__aw li:nth-child(3){flex:0 0 calc((100% - 52px)/3)}
-.deck__stage{border-radius:28px;padding:56px 56px 32px;background-color:#ECEDFF;background-image:radial-gradient(circle,rgba(83,91,254,.17) 1.2px,transparent 1.7px);background-size:10px 10px;min-width:0;overflow:hidden}
+.deck__stage{border-radius:28px;padding:56px 56px 32px;background-color:#E4E6FF;position:relative;isolation:isolate;min-width:0;overflow:hidden}
+.deck__waves{position:absolute;inset:0;z-index:-1}
 .deck{position:relative;max-width:480px;margin:auto;padding-top:34px;display:grid;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .deck:active{cursor:grabbing}
 .deck .rv{grid-area:1/1;display:flex;flex-direction:column;gap:22px;min-height:350px;padding:30px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px rgba(60,58,150,.07),0 2px 4px rgba(50,48,130,.04),0 26px 48px -24px rgba(50,48,130,.3);transition:opacity .55s ease,transform .75s cubic-bezier(.22,1,.36,1)}
