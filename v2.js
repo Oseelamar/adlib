@@ -93,7 +93,7 @@
 
   /* audiences */
   const tpanels = $$('.tpanel');
-  tabs($('#ttabs'), i => tpanels.forEach((p, k) => p.classList.toggle('on', k === i)));
+  if ($('#ttabs')) tabs($('#ttabs'), i => tpanels.forEach((p, k) => p.classList.toggle('on', k === i)));
 
   /* the parade really walks as you scroll past it, and walks back when you scroll up */
   const cv = $('#parade');

@@ -1,0 +1,49 @@
+/* Teams section, layout B: opening panels.
+   Desktop: click. Phones and tablets: the panels hold in place and scrolling opens them in turn (teams-b.js). */
+.teams--b{--lil:#ECEBFF;--crm:#F6EBDC;--mst:#DCEEEC}
+.teams--b .teams__head{max-width:800px;margin-bottom:56px}
+.teams--b h2{font-size:clamp(32px,3.9vw,54px);line-height:1.05;text-wrap:balance}
+.tb1 h3{font-weight:500;letter-spacing:-.04em;line-height:1.14;text-wrap:balance}
+.tb1 p{font-size:16px;line-height:1.5;letter-spacing:-.012em}
+.tb1 .btn{background:#535BFE;color:#fff}.tb1 .btn:hover{background:#454CF0}
+.tb1 img{user-select:none;-webkit-user-drag:none}
+.tb1 .tk{display:grid;gap:10px;list-style:none;padding:0}
+.tb1 .tk li{position:relative;padding-left:30px;font-size:15px;line-height:1.35;letter-spacing:-.014em;color:#27252F}
+.tb1 .tk li::before{content:"";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:#E5E6FF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23535BFE' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 10.4l2.7 2.6L14 7.6'/%3E%3C/svg%3E") center/20px}
+.tb1{display:flex;gap:12px;height:540px}
+.tb1__p{position:relative;flex:1 1 0;min-width:0;overflow:hidden;border-radius:26px;text-align:left;cursor:pointer;transition:flex-grow .85s cubic-bezier(.3,.8,.25,1)}
+.tb1__p.on{flex-grow:3.5;cursor:default}
+.tb1__l{position:absolute;left:24px;top:28px;font-size:18px;font-weight:500;letter-spacing:-.03em;color:var(--ink);background:none;border:0;padding:0;font-family:inherit;white-space:nowrap;cursor:inherit}
+.tb1__l::after{content:"";position:absolute;inset:-28px;width:1200px;height:540px}.on .tb1__l::after{display:none}
+.tb1__l:focus-visible{outline:2px solid #535BFE;outline-offset:6px;border-radius:4px}
+.tb1__art{position:absolute;bottom:40px;left:50%;height:196px;width:auto;max-width:none;translate:-50% 0;transition:left .85s cubic-bezier(.3,.8,.25,1),height .85s cubic-bezier(.3,.8,.25,1),bottom .85s cubic-bezier(.3,.8,.25,1)}
+.on .tb1__art{left:calc(100% - 168px);height:372px;bottom:56px}
+.tb1__b{position:absolute;left:24px;bottom:30px;width:330px;opacity:0;visibility:hidden;translate:0 12px;transition:opacity .25s,translate .25s,visibility 0s .25s}
+.on .tb1__b{opacity:1;visibility:visible;translate:0 0;transition:opacity .5s .38s,translate .6s .38s var(--ease),visibility 0s .38s}
+.tb1__b h3{font-size:32px;margin-bottom:14px}.tb1__b .tk{margin:20px 0 26px}
+.tb1 p{color:#4A4753}.tb1 .tk li::before{background-color:#fff}
+@media (max-width:1000px){
+  .tb1{flex-direction:column;height:auto;gap:8px}.tb1__p,.tb1__p.on{flex:none;height:84px;border-radius:20px;transition:height .7s cubic-bezier(.3,.8,.25,1)}.tb1__p.on{height:var(--h,600px)}
+  .tb1__l{left:20px;top:30px}.tb1__l::after{inset:-30px -20px;height:84px}
+  .tb1__art{left:calc(100% - 52px);height:66px;bottom:auto;top:9px;transition:left .7s cubic-bezier(.3,.8,.25,1),height .7s cubic-bezier(.3,.8,.25,1),top .7s cubic-bezier(.3,.8,.25,1)}.on .tb1__art{left:50%;height:210px;top:66px}
+  .tb1__b{left:20px;right:20px;width:auto;bottom:auto;top:300px}.tb1__b h3{font-size:26px}
+  .teams--b .teams__head{margin-bottom:32px}
+}
+@media (max-width:760px){.teams--b .wrap{padding:0 12px}.teams--b .teams__head{padding:0 10px}}
+
+/* scroll-driven */
+.tbx.scrub{position:relative;height:calc(var(--pin) + var(--run))}
+.scrub .tbx__pin{position:sticky;top:74px;height:calc(100svh - 82px);max-height:680px}
+@media (min-width:761px){.scrub .tbx__pin{top:92px;height:calc(100svh - 110px)}}
+.scrub .tb1{height:100%;gap:6px}
+.scrub .tb1__p,.scrub .tb1__p.on{height:auto;border-radius:20px;transition:none;contain:strict}
+.scrub .tb1__l{left:20px;top:0;height:52px;line-height:52px}
+.scrub .tb1__l::after{inset:0 -20px;width:1000px;height:52px}
+.scrub .tb1__art,.scrub .on .tb1__art{left:0;top:0;bottom:auto;translate:none;transform-origin:0 0;transition:none;will-change:transform}
+.scrub .tb1__b,.scrub .on .tb1__b{left:20px;right:20px;bottom:auto;width:auto;max-width:420px;translate:none;transition:none;will-change:transform,opacity}
+.scrub .tb1__b h3{font-size:24px;margin-bottom:8px}
+.scrub .tb1__b p{font-size:15px;line-height:1.42}
+.scrub .tb1__b .tk{gap:7px;margin:14px 0 16px}
+.scrub .tb1__b .btn{height:42px}
+.scrub.tight .tb1__b p{display:none}
+@media (prefers-reduced-motion:reduce){.tb1 *{transition-duration:.01s!important}}
