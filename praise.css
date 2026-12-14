@@ -1,0 +1,29 @@
+/* G2 rating, the five awards in a row, and the single testimonial after the film */
+.rate{display:flex;align-items:center;justify-content:center;gap:12px}
+.rate>img{width:38px;height:38px}
+.rate span{display:grid;gap:3px}.rate b{font-size:19px;font-weight:500;letter-spacing:-.03em;line-height:1}
+.rate svg{width:86px;height:auto;display:block}
+.aw{display:flex;justify-content:center;align-items:flex-start;gap:clamp(10px,2.6vw,36px);list-style:none;margin:0;padding:0}
+.aw li{flex:0 1 124px;min-width:0}
+.aw li:nth-child(3){flex-basis:140px}
+.aw img{display:block;width:100%;height:auto}
+.aw.wait li{opacity:0;translate:0 22px}
+.aw.wait.in li{opacity:1;translate:0 0;transition:opacity .7s var(--ease),translate .9s var(--ease);transition-delay:calc(var(--i)*90ms)}
+.by{display:flex;align-items:center;gap:13px;font-size:14px;line-height:1.35;letter-spacing:-.012em;color:#6B6874}
+.by>img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.by b{display:block;font-size:15px;font-weight:500;color:var(--ink);letter-spacing:-.018em}
+.one{padding:96px 0 60px}
+.one .aw{margin-top:40px}
+.one__q{max-width:960px;margin:88px auto 0}
+.one__q blockquote{font-size:clamp(23px,2.75vw,38px);line-height:1.24;letter-spacing:-.04em;text-align:center;text-wrap:pretty}
+.one__q .w{opacity:.22}
+.one__q .by{justify-content:center;margin-top:36px}
+/* in the testimonials section the awards come first, on their own */
+.proof .aw--lead{margin-bottom:120px}
+.proof .tile--mint{grid-column:span 2}
+@media (max-width:760px){
+  .one{padding:64px 0 24px}.one .aw{margin-top:30px}.one__q{margin-top:56px}
+  .aw{gap:8px}.aw li:nth-child(3){flex-basis:150px}
+  .one__q blockquote{text-align:left;text-wrap:wrap;line-height:1.28}.one__q .by{justify-content:flex-start;margin-top:26px}
+  .proof .aw--lead{margin-bottom:72px}.proof .tile--mint{grid-column:auto}
+}
