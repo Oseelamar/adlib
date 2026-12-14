@@ -62,3 +62,15 @@
 .is-reach2 .pf__actions .btn{height:48px;padding:0 22px;font-size:16px}
 @media (max-width:760px){.is-reach2 .pf__actions .btn{height:46px;padding:0 17px;font-size:15px}}
 .pfx .is-reach2 .pf__actions .fin__b1,.is-reach2 .pf__actions .fin__b1{color:#1B1A2B}.pfx .is-reach2 .pf__actions .fin__b2{color:#fff}
+
+/* hero down to the single testimonial: a clean, cool off-white that melts into the page colour at the end */
+.air{display:flow-root;--bg:#F8F9FE;background:linear-gradient(#F8F9FE calc(100% - 180px),#F6F5F3)}
+
+/* partners: twelve logos, six per line. The rows are narrower than one set, so a logo is never on screen twice,
+   and the padding gives the card shadows room (it is pulled back with margins, so the spacing stays the same). */
+.lgm .lgm__row{max-width:1200px;margin:-22px auto 0;padding:28px 0 60px}
+.lgm .lgm__row + .lgm__row{margin-top:-66px}
+.lgm .lgm__row:last-child{margin-bottom:-46px}
+.lgm .lgm__t{width:216px;margin-right:20px;box-shadow:0 0 0 1px rgba(38,36,90,.045),0 2px 4px rgba(38,36,90,.03),0 8px 16px -6px rgba(38,36,90,.06),0 18px 32px -14px rgba(38,36,90,.12)}
+.lgm .lgm__t:hover{box-shadow:0 0 0 1px rgba(83,91,254,.16),0 2px 4px rgba(38,36,90,.03),0 10px 20px -8px rgba(83,91,254,.14),0 22px 36px -16px rgba(83,91,254,.24)}
+@media (max-width:760px){.lgm .lgm__t{width:156px;margin-right:14px}.lgm .lgm__row + .lgm__row{margin-top:-74px}}
