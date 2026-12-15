@@ -70,3 +70,9 @@
   .pm__dots button{width:7px;height:7px;padding:0;border:0;border-radius:99px;background:#CFD1F2;cursor:pointer;transition:width .4s cubic-bezier(.22,1,.36,1),background-color .3s}
   .pm__dots button[aria-current=true]{width:22px;background:#535BFE}
 }
+
+/* Phones: the five G2 awards in the testimonial section sit on one line */
+@media (max-width:760px){
+  .proof--deck .dk__aw{flex-wrap:nowrap;width:100%;max-width:340px;gap:8px}
+  .proof--deck .dk__aw li,.proof--deck .dk__aw li:nth-child(3){flex:1 1 0;min-width:0}
+}

@@ -84,3 +84,13 @@
   .mm>:last-child{margin-bottom:14px}
 }
 @media (prefers-reduced-motion:reduce){.mega,.mega__p,.mm,.mmx{transition:none!important}.mm.on *{animation:none!important}}
+
+/* Taller bar */
+.nav__bar{padding:15px 14px 15px 22px}
+@media (max-width:760px){.nav__bar{padding:12px 12px 12px 16px}.nav.open .nav__links{max-height:calc(100dvh - 96px)}}
+/* Menu card text sits on its own layer above the moving background, always white (iPhone Safari painted the canvas over it) */
+.mm__card{-webkit-tap-highlight-color:transparent}
+.mm__grad{z-index:0}
+.mm__card>b,.mm__card>small{position:relative;z-index:1;transform:translateZ(0);color:#fff!important;-webkit-text-fill-color:#fff}
+.mm__card>small{color:rgba(255,255,255,.92)!important;-webkit-text-fill-color:rgba(255,255,255,.92)}
+.mm__card .mm__go{z-index:2}
