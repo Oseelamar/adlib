@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="deck.css?v=4">
 <link rel="stylesheet" href="heads.css?v=1">
 <link rel="stylesheet" href="nav.css?v=3">
-<link rel="stylesheet" href="reach-pin.css?v=1">
+<link rel="stylesheet" href="reach-pin.css?v=3">
 <script>document.documentElement.classList.add('js')</script>
 <script defer src="https://portfolio-analytics.collinsabuduac.workers.dev/t.js"></script>
 </head>
@@ -701,6 +701,6 @@
   const pio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); pio.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
   document.querySelectorAll('.pfx .reveal').forEach(el => pio.observe(el));
 </script>
-<script src="reach-pin.js?v=1"></script>
+<script src="reach-pin.js?v=3"></script>
 </body>
 </html>

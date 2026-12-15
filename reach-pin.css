@@ -2,43 +2,55 @@
    SWITCH: in full.html, <section ... data-phone="pin"> shows this layout, data-phone="cards" brings the stacked cards back. */
 .pf__gw{display:contents}
 .pfx .pf.is-pin{overflow:clip}
-/* the moving colour stays one screen tall and travels with the visitor */
+/* the moving colour stays one screen tall and travels with the visitor; the frame's window looks straight through to it */
 .pf.is-pin .pf__gw{display:block;position:absolute;inset:0;z-index:0}
 .pfx .pf.is-pin .pf__grad{position:sticky;inset:0 auto auto 0;width:100%;height:100vh;height:100lvh}
-.pfx .pf.is-pin .rgrid{display:block;height:calc(var(--pin-h) + var(--pin-step)*5.45);--pin-h:min(calc(100vh - 94px),620px);--pin-step:440px}
-@supports (height:100svh){.pfx .pf.is-pin .rgrid{--pin-h:min(calc(100svh - 94px),620px)}}
+.pfx .pf.is-pin .pf__head--reach{margin-bottom:56px}
+.pfx .pf.is-pin .rgrid{display:block;height:calc(var(--pin-h,600px) + var(--pin-step)*5.4);--pin-step:420px}
 .is-pin .rgrid .rcell{display:none}
-.rpin{position:sticky;top:78px;height:var(--pin-h);display:flex;flex-direction:column;border-radius:22px;background:#fff;overflow:hidden;box-shadow:0 0 0 1px rgba(30,28,90,.06),0 30px 60px -28px rgba(16,14,80,.55)}
-.rpin__caps{display:grid;flex:none;overflow:hidden}
-.pfx .rgrid .rpin .cap{grid-area:1/1;align-content:start;padding:16px 16px 12px;background:none;pointer-events:none}
+.rpin{position:sticky;top:var(--pin-top,78px);height:var(--pin-h,600px);display:flex;flex-direction:column;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -28px rgba(16,14,80,.55)}
+.rpin__caps{display:grid;flex:none;background:#fff}
+.pfx .rgrid .rpin .cap{grid-area:1/1;align-content:start;padding:16px 16px 14px;background:none;pointer-events:none}
 .pfx .rgrid .rpin .cap h3{min-height:40px;display:flex;align-items:center;line-height:1.25}
 .pfx .rgrid .rpin .cap p{font-size:13.5px;line-height:1.5;margin:2px 0 0}
 /* text and icon: the old ones lift away, the new ones rise in */
-.rpin .cap>*{opacity:0;transform:translateY(22px);transition:opacity .22s ease,transform .5s cubic-bezier(.22,1,.36,1)}
-.rpin .cap.was>*{transform:translateY(-22px)}
-.rpin .cap.on>*{opacity:1;transform:none;transition:opacity .4s ease .14s,transform .65s cubic-bezier(.22,1,.36,1) .12s}
-.rpin .cap.on>p{transition-delay:.19s,.17s}
-.rpin__win{position:relative;flex:1;min-height:0;margin:0 6px 6px;border-radius:16px;overflow:hidden;isolation:isolate}
-.rpin__grad{position:absolute;inset:0;z-index:-1}
-.rpin__reel{position:absolute;inset:0;transform:translateY(calc(var(--at,0)*-100%));transition:transform .8s cubic-bezier(.3,.9,.3,1);will-change:transform}
-.rpin__slot{position:absolute;inset:0;overflow:hidden}
-.pfx .pf .rgrid .rpin .stage{position:absolute;left:50%;top:50%;width:calc((100% - 20px)/var(--fit,1));height:auto;margin:0;padding:0;background:none;box-shadow:none;border-radius:0;overflow:visible;transform:translate(-50%,-50%) scale(var(--fit,1))}
-/* the product cards, tightened so each one fits the same window */
-.pfx .rgrid .rpin .rpanel{border-radius:16px}
+.rpin .cap>*{opacity:0;transform:translateY(16px);transition:opacity .25s ease,transform .5s cubic-bezier(.22,1,.36,1)}
+.rpin .cap.was>*{transform:translateY(-16px)}
+.rpin .cap.on>*{opacity:1;transform:none;transition:opacity .45s ease .1s,transform .7s cubic-bezier(.22,1,.36,1) .08s}
+.rpin .cap.on>p{transition-delay:.16s,.14s}
+/* the window: see-through, white all round it */
+.rpin__win{position:relative;flex:1;min-height:0;margin:0 6px 6px;border-radius:16px;overflow:hidden;box-shadow:0 0 0 40px #fff}
+.rpin__reel{position:absolute;inset:0;will-change:transform}
+.rpin__slot{position:absolute;left:0;right:0;height:100%;overflow:hidden}
+.pfx .pf .rgrid .rpin .stage{position:absolute;left:50%;top:50%;width:var(--cw);height:auto;margin:0;padding:0;background:none;box-shadow:none;border-radius:0;overflow:visible;transform:translate(-50%,-50%) scale(var(--fit,1))}
+/* every product card is the same height; its last block sits at the bottom */
+.pfx .rgrid .rpin .rpanel{display:flex;flex-direction:column;height:var(--ph,auto);border-radius:16px;box-sizing:border-box}
+.rpin .rg__regions,.rpin .rt__ch,.rpin .rf__ch,.rpin .rpanel>.rnote{margin-top:auto!important}
+.rpin .rr__tot{margin-top:auto}
+/* supply sources: the rows grow a little to fill the card instead of leaving a gap */
+.pfx .rgrid .rpin .rs__grid{flex:1 1 0;grid-auto-rows:1fr;align-content:stretch}
+.pfx .rgrid .rpin .rs__grid:nth-of-type(1){flex-grow:3}
 .pfx .rgrid .rpin .rs{padding:2px 12px 12px}
 .pfx .rgrid .rpin .rs .rs__lab{margin:8px 0 6px}
 .pfx .rgrid .rpin .rs__row{min-height:35px;padding:4px 8px;white-space:nowrap}
 .pfx .rgrid .rpin .rs__grid{gap:6px}
 .pfx .rgrid .rpin .rg .rg__top{flex-direction:row;align-items:center;gap:14px}
 .pfx .rgrid .rpin .rg .rg__stats{grid-template-columns:1fr 1fr;gap:8px}
-.pfx .rgrid .rpin .rg__stats small,.pfx .rgrid .rpin .rf__file small{display:block;line-height:1.3}
+.pfx .rgrid .rpin .rg__stats small{display:block;line-height:1.3}
+.pfx .rgrid .rpin .rf__file small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pfx .rgrid .rpin .rf__ch span:last-child{display:none}
 .pfx .rgrid .rpin .rr__row span{white-space:nowrap}
-@media (prefers-reduced-motion:reduce){.rpin__reel,.rpin .cap>*{transition:none!important}}
+/* the two notes live inside their cards, in a soft purple strip */
+.pfx .rgrid .rpin .rpanel .rnote{width:auto;max-width:none;margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#EEEFFE;color:#2F35B8;box-shadow:none;font-size:12.5px}
+.pfx .rgrid .rpin .rpanel .rnote::before{display:none}
+.pfx .rgrid .rpin .rpanel .rnote,.pfx .rgrid .rpin .rpanel .rnote.is-on{opacity:1;transform:none}
+.pfx .rgrid .rpin .rpanel .rnote b{color:#535BFE}
+@media (prefers-reduced-motion:reduce){.rpin .cap>*{transition:none!important}}
 
-/* ---------- phones: the features bar ---------- */
+.pm__dots{display:none}
 @media (max-width:760px){
+  /* features bar */
   .pfx .duo__bar{padding:16px;border-radius:20px}
-  /* the row runs to the frame's edge, so buttons slide under it instead of being cut short of it */
   .pfx .duo__tabs{width:auto;margin:-4px -16px;padding:4px 16px;gap:8px;scroll-padding:0 16px}
   .pfx .duo__cta{display:flex;align-items:center;justify-content:center;width:max-content;height:46px;margin:18px auto 0;padding:0 30px;font-size:15px;border-radius:10px}
   .pfx .duo__panel{margin-top:14px}
@@ -46,4 +58,15 @@
   /* reviews on the deeper purple */
   .proof--deck .deck__stage{background-color:#4A51EE}
   .proof--deck .deck__nav span{color:#fff}
+  /* the quote under the awards, centred with its photo */
+  .one__q blockquote{text-align:center;text-wrap:pretty}
+  .one__q .by{justify-content:center}
+  /* a line marks where the footer starts */
+  .foot{padding-top:44px}
+  .foot>.wrap:first-child{border-top:1px solid var(--line2);padding-top:44px}
+  /* Reclaim cards: dots show where you are */
+  .pm{padding-bottom:22px}
+  .pm__dots{display:flex;justify-content:center;gap:6px;margin-top:6px}
+  .pm__dots button{width:7px;height:7px;padding:0;border:0;border-radius:99px;background:#CFD1F2;cursor:pointer;transition:width .4s cubic-bezier(.22,1,.36,1),background-color .3s}
+  .pm__dots button[aria-current=true]{width:22px;background:#535BFE}
 }
